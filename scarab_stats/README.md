@@ -1,4 +1,159 @@
 # How to use
+
+## High-level analysis template
+
+For new analyses, copy `scarab_stats/scarab_analysis_template.py`, or open
+`scarab_stats/scarab_analysis_template.ipynb` for the same workflow organized
+into explained notebook steps. The public API is available from one import:
+
+```python
+import scarab_stats as ss
+
+analysis = ss.Analysis(
+    descriptor="json/my_experiment.json",
+    targets=[ss.Target("spec2017", "rate_int_v2")],
+)
+
+result = analysis.run(
+    ss.Bar(
+        name="ipc_by_workload",
+        metric=ss.Metric(
+            "IPC",
+            formula='stat("Periodic_Instructions") / stat("Periodic_Cycles")',
+            mode="normalized",
+        ),
+        by="workload",
+    )
+)
+```
+
+If omitted, `baseline` is the descriptor's first configuration, `configs`
+contains all descriptor configurations, and `targets` contains all descriptor
+workloads. Use `by="workload"` for per-workload output or `by="subsuite"` for
+the geometric mean of each scalar metric. `Bar` supports scalar COUNT stats and
+arithmetic formulas over raw stats. Bar y-axis limits are fitted to the displayed
+minimum and maximum with margin. By default every plot is exported as PNG and
+CSV, with a manifest in the analysis output directory. Set `save=False` for
+notebook-only inline plots without creating output files.
+
+### CRISP Statistics V2 cohorts
+
+`CRISP_BRANCH_{TP,FP,FN,TN}` and `CRISP_LOAD_{TP,FP,FN,TN}` use the
+freeze-time **filter** decision and sum to their respective
+`CRISP_BRANCH_CANDIDATES` / `CRISP_LOAD_CANDIDATES` on-path retired parents.
+When Branch Oracle is enabled in BS/BLS, the separate candidate-wide
+`CRISP_BRANCH_{TP,FP,FN,TN}_ORACLE` matrix sums to
+`CRISP_BRANCH_CANDIDATES_ORACLE` (equal to the branch filter parent in that
+run). Its prediction is filter-selected AND frozen-shadow-positive. In runs
+without Branch Oracle the Oracle matrix is unavailable; zero counts are not a
+zero-percent accuracy measurement. `Analysis.run()` rejects Oracle-matrix
+plots that include such a configuration (including a disabled normalized
+baseline), so select Oracle-enabled BS/BLS configurations for those plots.
+
+`CRISP_LOAD_PROBE_{TP,FP,FN,TN}` instead describes only filter-selected,
+resolved load gates. Its parent is `CRISP_LOAD_PROBE_RESOLVED`, **not**
+`CRISP_LOAD_CANDIDATES`; do not compare these precisions as matched cohorts.
+The old conditional `CRISP_BRANCH_SHADOW_{TP,FP,FN,TN}` matrix is replaced
+by the candidate-wide `_ORACLE` matrix. Shadow scalar diagnostics remain.
+
+Scheduling has separate `CRISP_ISSUE_READY_ATTEMPTS`,
+`CRISP_ISSUE_ROI_GRANTS`, and `CRISP_ISSUE_ROI_RESPONSES` funnels. Each READY
+or grant outcome has its own `_ATTRIBUTION_EVENTS` parent and an exclusive
+on-path TP/FP/FN/TN, off-path, unresolved, outside-domain, or mixed-provenance
+breakdown. These are event counts, not sink counts. Different configurations
+can have different numbers of dynamic scheduling events.
+
+### Automatic and manual breakdowns
+
+`Breakdown(stat=...)` is the automatic DIST form. It expands raw members from
+the representative stat's positive group and `_count`/`_total_count` family.
+It supports `absolute` and baseline-relative `normalized` modes. To select a
+contiguous range without listing every member, use the representative `stat`
+as the first bin and set `bin_count`:
+
+```python
+ss.Breakdown(
+    name="l1_hit_miss",
+    stat="L1_HIT_count",
+    bin_count=2,
+    mode="absolute",
+)
+```
+
+This selects `L1_HIT_count` and the next raw member in the same DIST group and
+suffix family. Omitting both `bin_count` and `members` keeps the original
+behavior of selecting the entire family. Use `members=[...]` for a
+non-contiguous or explicitly ordered selection; `members` and `bin_count`
+cannot be combined.
+
+`Breakdown(components=...)` is the manual form for semantic classes assembled
+from any raw stats. Component labels are shown in mapping order. It supports
+`absolute` and `percent` modes; manual baseline normalization is intentionally
+not supported.
+
+```python
+main_cbr_components = {
+    "Correct": (
+        'stat("MAIN_CBR_CORRECT_count") + '
+        'stat("MAIN_CBR_CORRECT_BTB_MISS_NT_NT_count")'
+    ),
+    "Recover @ Execute": (
+        'stat("MAIN_CBR_RECOVER_AT_EXEC_count") + '
+        'stat("MAIN_CBR_RECOVER_BTB_MISS_T_NT_count") + '
+        'stat("MAIN_CBR_RECOVER_BTB_MISS_NT_T_count")'
+    ),
+    "Recover @ Decode": (
+        'stat("MAIN_CBR_RECOVER_AT_DECODE_count") + '
+        'stat("MAIN_CBR_RECOVER_BTB_MISS_T_T_count")'
+    ),
+}
+
+result = analysis.run(
+    ss.Breakdown(
+        name="main_cbr_outcomes",
+        components=main_cbr_components,
+        denominator=" + ".join(
+            f"({formula})" for formula in main_cbr_components.values()
+        ),
+        mode="percent",
+        by="workload",
+    )
+)
+```
+
+For `percent`, omitting `denominator` uses the component sum and produces a
+100% stack. An explicit denominator is evaluated on the same weighted,
+common-simpoint population as every component. If its value differs from the
+component sum, the values are not renormalized: the stack shows the actual
+coverage and `result.warnings` contains a
+`manual_breakdown_denominator_mismatch` record for that workload/config.
+
+For `by="subsuite"`, manual percentages are the arithmetic mean of workload
+percentage vectors, so non-100% coverage remains visible. Absolute breakdowns
+retain the existing geometric-mean-total plus average-composition policy.
+Stacked breakdown axes always start at zero and add 8% headroom above the
+largest stack.
+
+Run `./sci --collect-stats <descriptor>` before analysis. The collector now
+writes `collected_stats.schema.json`, which binds the CSV to its descriptor,
+workload plan, raw stat groups, and file hash. Older CSVs remain readable with
+a provenance warning.
+
+The collector also imports `crisp_runtime.stat.0.csv` when a simpoint emits it.
+The file is optional so experiments produced by older Scarab builds remain
+collectable. To rebuild the canonical CSV for an experiment that has already
+finished, run:
+
+```bash
+python3 scarab_stats/reaggregate_stats.py json/<descriptor>.json
+```
+
+This rewrites `<root_dir>/simulations/<experiment>/collected_stats.csv` and its
+schema sidecar atomically, includes postprocessed rows, and skips incomplete
+simpoints using the same defaults as automatic post-simulation collection. Use
+`--output <path>` for a non-canonical destination or `--include-incomplete` to
+keep incomplete simpoints as NaN columns.
+
 To use the python scarab stats api, you first need to run an experiment using a descriptor JSON (found in the dcworkloads repo).
 
 In the current fast-path workflow, you **first generate an experiment CSV** from that descriptor, then you load/plot from the CSV.

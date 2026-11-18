@@ -3,6 +3,8 @@
 # 01/27/2025 Surim Oh | utilities.py
 
 import json
+import hashlib
+import math
 import os
 import subprocess
 import re
@@ -12,7 +14,7 @@ from collections import deque
 from pathlib import Path
 import importlib
 import sys
-from typing import Dict, Iterator, Optional, Tuple
+from typing import Dict, Iterable, Iterator, List, Optional, Tuple
 
 try:
     import docker
@@ -2088,6 +2090,212 @@ def normalize_simulations(simulations):
         else:
             expanded.append(sim)
     return expanded
+
+def canonicalize_config_name(name: str) -> str:
+    """Return the configuration spelling used in simulation directories/CSV columns."""
+    return str(name).replace("/", "-")
+
+
+
+def sha256_file(path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+
+def build_collection_plan(descriptor_data: dict, workload_db_path, tasks: List[dict]) -> dict:
+    """Build the stable collection-plan payload stored beside collected stats."""
+    configs = []
+    seen_configs = set()
+    task_payload = []
+    for task in tasks:
+        pair = (task["config"], task["csv_config"])
+        if pair not in seen_configs:
+            seen_configs.add(pair)
+            configs.append({"config": pair[0], "csv_config": pair[1]})
+        task_payload.append(
+            {
+                key: task[key]
+                for key in (
+                    "config",
+                    "csv_config",
+                    "suite",
+                    "subsuite",
+                    "workload",
+                    "cluster_id",
+                    "segment_id",
+                    "weight",
+                    "simulation_type",
+                )
+            }
+        )
+    return {
+        "experiment": descriptor_data.get("experiment"),
+        "top_simpoint": bool(descriptor_data.get("top_simpoint")),
+        "workload_db_sha256": sha256_file(workload_db_path),
+        "configs": configs,
+        "tasks": task_payload,
+    }
+
+
+
+def stable_json_sha256(payload: dict) -> str:
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+
+def expand_simulation_tasks(
+    descriptor_data: dict,
+    workloads_data: dict,
+    config_names: Optional[Iterable[str]] = None,
+) -> List[dict]:
+    """Expand a descriptor into one validated record per config/simpoint.
+
+    This is the canonical expansion used by both collection and high-level
+    analysis.  Each returned record contains public and filesystem config
+    names, workload identity, cluster id, segment id, and simpoint weight.
+    """
+    configurations = descriptor_data.get("configurations")
+    if not isinstance(configurations, dict) or not configurations:
+        raise ValueError("Descriptor 'configurations' must be a non-empty object.")
+
+    public_configs = list(config_names) if config_names is not None else list(configurations)
+    unknown_configs = [name for name in public_configs if name not in configurations]
+    if unknown_configs:
+        raise ValueError(f"Unknown descriptor configurations: {', '.join(map(str, unknown_configs))}")
+
+    canonical_to_public = {}
+    for public_name in public_configs:
+        canonical = canonicalize_config_name(public_name)
+        previous = canonical_to_public.get(canonical)
+        if previous is not None and previous != public_name:
+            raise ValueError(
+                f"Configuration names '{previous}' and '{public_name}' both map to CSV name '{canonical}'."
+            )
+        canonical_to_public[canonical] = public_name
+
+    simulations = normalize_simulations(descriptor_data.get("simulations") or [])
+    if not simulations:
+        raise ValueError("Descriptor 'simulations' must select at least one workload.")
+
+    def workload_candidates(simulation: dict):
+        suite = simulation.get("suite")
+        subsuite = simulation.get("subsuite")
+        workload = simulation.get("workload")
+        requested_mode = simulation.get("simulation_type")
+        cluster_id = simulation.get("cluster_id")
+
+        if suite not in workloads_data:
+            raise ValueError(f"Unknown suite '{suite}'.")
+        if subsuite is None:
+            subsuites = list(workloads_data[suite])
+        else:
+            if subsuite not in workloads_data[suite]:
+                raise ValueError(f"Unknown subsuite '{suite}/{subsuite}'.")
+            subsuites = [subsuite]
+
+        matches = []
+        mode_mismatches = []
+        for subsuite_name in subsuites:
+            subsuite_data = workloads_data[suite][subsuite_name]
+            workload_names = [workload] if workload is not None else list(subsuite_data)
+            for workload_name in workload_names:
+                workload_data = subsuite_data.get(workload_name)
+                if not isinstance(workload_data, dict):
+                    continue
+                simulation_data = workload_data.get("simulation") or {}
+                mode = requested_mode or simulation_data.get("prioritized_mode")
+                if mode not in simulation_data:
+                    if workload is not None:
+                        mode_mismatches.append(
+                            f"{suite}/{subsuite_name}/{workload_name}"
+                        )
+                    continue
+                matches.append((suite, subsuite_name, workload_name, workload_data, mode, cluster_id))
+        if workload is not None and not matches:
+            if mode_mismatches:
+                raise ValueError(
+                    f"Simulation mode '{requested_mode}' is unavailable for "
+                    f"{', '.join(mode_mismatches)}."
+                )
+            raise ValueError(f"Unknown workload '{suite}/{subsuite or '*'}/{workload}'.")
+        return matches
+
+    def selected_simpoints(workload_data: dict, mode: str, requested_cluster):
+        simpoints = workload_data.get("simpoints")
+        if not simpoints or mode not in ("memtrace", "exec"):
+            if requested_cluster not in (None, 0, "0"):
+                raise ValueError(f"Cluster {requested_cluster} is unavailable for non-simpoint workload.")
+            return [("0", 0, 1.0)]
+
+        parsed = []
+        for item in simpoints:
+            cluster = str(item["cluster_id"])
+            weight = float(item["weight"])
+            segment = int(item.get("segment_id", 0))
+            if not math.isfinite(weight) or weight < 0:
+                raise ValueError(f"Invalid weight {weight!r} for cluster {cluster}.")
+            parsed.append((cluster, segment, weight))
+
+        if requested_cluster is None:
+            return parsed
+        requested = str(requested_cluster)
+        selected = [item for item in parsed if item[0] == requested]
+        if not selected:
+            raise ValueError(f"Cluster {requested} is not present in workload simpoints.")
+        return selected
+
+    tasks = []
+    seen = set()
+    for public_config in public_configs:
+        csv_config = canonicalize_config_name(public_config)
+        for simulation in simulations:
+            for suite, subsuite, workload, workload_data, mode, requested_cluster in workload_candidates(simulation):
+                for cluster_id, segment_id, weight in selected_simpoints(workload_data, mode, requested_cluster):
+                    identity = (csv_config, suite, subsuite, workload, cluster_id)
+                    if identity in seen:
+                        raise ValueError(
+                            "Descriptor expands to duplicate task "
+                            f"{csv_config} {suite}/{subsuite}/{workload} {cluster_id}."
+                        )
+                    seen.add(identity)
+                    tasks.append(
+                        {
+                            "config": str(public_config),
+                            "csv_config": csv_config,
+                            "suite": str(suite),
+                            "subsuite": str(subsuite),
+                            "workload": str(workload),
+                            "cluster_id": str(cluster_id),
+                            "segment_id": int(segment_id),
+                            "weight": float(weight),
+                            "simulation_type": str(mode),
+                        }
+                    )
+
+    if not tasks:
+        raise ValueError("Descriptor expands to zero simulation tasks.")
+
+    weight_mass = {}
+    cluster_weights = {}
+    for task in tasks:
+        workload_key = (task["config"], task["suite"], task["subsuite"], task["workload"])
+        weight_mass[workload_key] = weight_mass.get(workload_key, 0.0) + task["weight"]
+        cluster_key = workload_key + (task["cluster_id"],)
+        previous = cluster_weights.get(cluster_key)
+        if previous is not None and not math.isclose(previous, task["weight"], rel_tol=0.0, abs_tol=1e-12):
+            raise ValueError(f"Conflicting weights for task {cluster_key}: {previous} vs {task['weight']}")
+        cluster_weights[cluster_key] = task["weight"]
+    invalid = [key for key, mass in weight_mass.items() if not math.isfinite(mass) or mass <= 0]
+    if invalid:
+        raise ValueError(f"Selected simpoint weight mass must be positive for {invalid[0]}.")
+    return tasks
+
+
 
 def get_simulation_jobs(descriptor_data, workloads_data, docker_prefix, user, dbg_lvl = 1):
     experiment_name = descriptor_data["experiment"]

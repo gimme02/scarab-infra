@@ -40,7 +40,7 @@ from multiprocessing import shared_memory
 from pathlib import Path
 
 from scripts import utilities  # Descriptor parsing + simpoint metadata helpers
-from scripts.utilities import normalize_simulations
+from scripts.utilities import expand_simulation_tasks
 
 def _cleanup_shared_memory(name: str) -> None:
     """Best-effort cleanup for SharedMemory segments (avoids resource_tracker warnings on crashes)."""
@@ -76,6 +76,72 @@ def _infra_root() -> Path:
     We use this to locate companion JSON files (e.g., workloads/workloads_db.json) relative to this script.
     """
     return Path(__file__).resolve().parent.parent
+
+
+def _write_analysis_schema_sidecar(
+    csv_path: str,
+    descriptor_path: str,
+    descriptor_data: dict,
+    workload_db_path: str,
+    planned_tasks: list,
+    collected_tasks: list,
+    meta: dict,
+    raw_stats: list,
+    raw_groups: list,
+) -> Path:
+    """Write analysis provenance after a collected CSV has been finalized."""
+    csv_file = Path(csv_path)
+    raw_names = set(raw_stats)
+    metadata_names = set(meta)
+    derived_stats = []
+    with csv_file.open("r", newline="") as handle:
+        reader = csv.reader(handle)
+        next(reader, None)
+        for row in reader:
+            if not row:
+                continue
+            name = row[0]
+            if name not in raw_names and name not in metadata_names:
+                derived_stats.append(name)
+
+    columns = []
+    for index, task in enumerate(collected_tasks):
+        columns.append(
+            {
+                **task,
+                "column_index": index,
+                "label": (
+                    f"{task['csv_config']} "
+                    f"{task['suite']}/{task['subsuite']}/{task['workload']} "
+                    f"{task['cluster_id']}"
+                ),
+                "collect_failed": bool(meta["Collect Failed"][index]),
+            }
+        )
+
+    plan = utilities.build_collection_plan(descriptor_data, workload_db_path, planned_tasks)
+    payload = {
+        "schema_version": 1,
+        "source_descriptor_sha256": utilities.sha256_file(descriptor_path),
+        "effective_plan_sha256": utilities.stable_json_sha256(plan),
+        "effective_plan": plan,
+        "csv_size": csv_file.stat().st_size,
+        "csv_sha256": utilities.sha256_file(csv_file),
+        "columns": columns,
+        "raw_stats": [
+            {"name": name, "group_id": int(group_id)}
+            for name, group_id in zip(raw_stats, raw_groups)
+        ],
+        "derived_stats": derived_stats,
+        "metadata_rows": list(meta),
+    }
+    sidecar = csv_file.with_suffix(".schema.json")
+    temporary = sidecar.with_name(f".{sidecar.name}.tmp-{os.getpid()}")
+    with temporary.open("w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2, sort_keys=True)
+        handle.write("\n")
+    os.replace(temporary, sidecar)
+    return sidecar
 
 def get_elem(l, i):
     """Return the i-th element from each entry in a list.
@@ -244,15 +310,20 @@ def read_perf_stat_instructions(path):
 # Component stat files produced for each simpoint directory.
 # Each file is a 3-column CSV: <stat_name>, <group_id>, <value>.
 # The fast path parses these directly (without pandas) for performance.
-stat_files = ["bp.stat.0.csv",
-              "core.stat.0.csv",
-              "fetch.stat.0.csv",
-              "inst.stat.0.csv",
-              "l2l1pref.stat.0.csv",
-              "memory.stat.0.csv",
-              "power.stat.0.csv",
-              "pref.stat.0.csv",
-              "stream.stat.0.csv"]
+required_stat_files = ["bp.stat.0.csv",
+                       "core.stat.0.csv",
+                       "fetch.stat.0.csv",
+                       "inst.stat.0.csv",
+                       "l2l1pref.stat.0.csv",
+                       "memory.stat.0.csv",
+                       "power.stat.0.csv",
+                       "pref.stat.0.csv",
+                       "stream.stat.0.csv"]
+
+# Some Scarab builds emit additional component files. Collect them whenever
+# present, but do not classify legacy simpoints without them as incomplete.
+optional_stat_files = ["crisp_runtime.stat.0.csv"]
+stat_files = required_stat_files + optional_stat_files
 
 # Per-DFE stat file bases (generated for alt BPs when NUM_BPS > 1).
 # Files are named e.g. bp.stat.0.1.csv (stat.core_id.bp_id.csv).
@@ -300,7 +371,12 @@ class stat_aggregator:
 
         for file in stat_files:
             filename = f"{path}{file}"
-            df = pd.read_csv(filename).T
+            try:
+                df = pd.read_csv(filename).T
+            except FileNotFoundError:
+                if file in optional_stat_files:
+                    continue
+                raise
             df.columns = df.iloc[0]
             df = df.drop(df.index[0])
             to_add = list(df.columns)
@@ -419,7 +495,8 @@ class stat_aggregator:
                         per_file[stat] = (grp, val)
                         per_file_order.append(stat)
             except FileNotFoundError:
-                self.files_not_found.append(identifier)
+                if file in required_stat_files:
+                    self.files_not_found.append(identifier)
                 continue
 
             if dup_stats:
@@ -977,7 +1054,7 @@ class stat_aggregator:
 
         files = os.listdir(directory)
 
-        for stat_file in stat_files:
+        for stat_file in required_stat_files:
             if stat_file not in files:
                 print(f"WARN: Couldn't find csv file {directory}/{stat_file}")
                 return False
@@ -1006,6 +1083,10 @@ class stat_aggregator:
         with the legacy pipeline. If `postprocess` is True, derived IPC stats and distribution stats are computed
         *after* the base CSV is written.
         """
+        final_outfile = str(outfile)
+        final_path = Path(final_outfile)
+        final_path.parent.mkdir(parents=True, exist_ok=True)
+        outfile = str(final_path.with_name(f".{final_path.name}.tmp-{os.getpid()}"))
         # ---------------------------------------------------------------------
         # Step 1: Read the experiment descriptor JSON and normalize paths.
         # ---------------------------------------------------------------------
@@ -1047,43 +1128,17 @@ class stat_aggregator:
         # ---------------------------------------------------------------------
 
 
-        tasks = []
-        normalized_simulations = normalize_simulations(json_data["simulations"])
-        for config in json_data["configurations"]:
-            config = config.replace("/", "-")
-            for simulation in normalized_simulations:
-                found_suite = simulation["suite"]
-                found_subsuite = simulation["subsuite"]
-                found_workload = simulation["workload"]
-                found_cluster_id = simulation["cluster_id"]
-
-                if found_cluster_id != None:
-                    assert found_workload is not None, "Workload cannot be None when cluster_id is specified"
-                    assert found_suite is not None, "Suite cannot be None when cluster_id is specified"
-                    assert found_subsuite is not None, "Subsuite cannot be None when cluster_id is specified"
-                    tasks.append((config, found_suite, found_subsuite, found_workload, str(found_cluster_id)))
-
-                elif found_workload != None:
-                    assert found_suite is not None, "Suite cannot be None when workload is specified"
-                    assert found_subsuite is not None, "Subsuite cannot be None when workload is specified"
-                    for cid in self.get_cluster_ids(found_workload, found_suite, found_subsuite, top_simpoint_only):
-                        tasks.append((config, found_suite, found_subsuite, found_workload, str(cid)))
-
-                elif found_subsuite != None:
-                    assert found_suite is not None, "Suite cannot be None when subsuite is specified"
-                    for workload in list(workloads_data[found_suite][found_subsuite].keys()):
-                        if not isinstance(workloads_data[found_suite][found_subsuite][workload], dict):
-                            continue
-                        for cid in self.get_cluster_ids(workload, found_suite, found_subsuite, top_simpoint_only, workloads_data=workloads_data):
-                            tasks.append((config, found_suite, found_subsuite, workload, str(cid)))
-
-                else:
-                    for subsuite in list(workloads_data[found_suite].keys()):
-                        for workload in list(workloads_data[found_suite][subsuite].keys()):
-                            if not isinstance(workloads_data[found_suite][subsuite][workload], dict):
-                                continue
-                            for cid in self.get_cluster_ids(workload, found_suite, subsuite, top_simpoint_only, workloads_data=workloads_data):
-                                tasks.append((config, found_suite, subsuite, workload, str(cid)))
+        expanded_tasks = expand_simulation_tasks(json_data, workloads_data)
+        tasks = [
+            (
+                task["csv_config"],
+                task["suite"],
+                task["subsuite"],
+                task["workload"],
+                task["cluster_id"],
+            )
+            for task in expanded_tasks
+        ]
 
         # ... after building tasks ...
         # ---------------------------------------------------------------------
@@ -1109,6 +1164,18 @@ class stat_aggregator:
 
         if not tasks:
             raise RuntimeError("Descriptor expands to zero simulation runs; nothing to collect.")
+
+        expanded_by_identity = {
+            (
+                task["csv_config"],
+                task["suite"],
+                task["subsuite"],
+                task["workload"],
+                task["cluster_id"],
+            ): task
+            for task in expanded_tasks
+        }
+        collected_task_records = [expanded_by_identity[task] for task in tasks]
         # ---------------------------------------------------------------------
         # Step 4: Build a canonical stat schema for the entire CSV.
         #
@@ -1135,6 +1202,11 @@ class stat_aggregator:
             stats_i, _, groups_i = self.load_simpoint(sim_dir, identifier, return_stats_and_data=True)
             for stat_name, group_id in zip(stats_i, groups_i):
                 if stat_name in known_stats_set:
+                    if groups_by_stat[stat_name] != int(group_id):
+                        raise RuntimeError(
+                            f"Stat '{stat_name}' has conflicting group ids "
+                            f"{groups_by_stat[stat_name]} and {int(group_id)}."
+                        )
                     continue
                 known_stats_set.add(stat_name)
                 known_stats.append(stat_name)
@@ -1342,7 +1414,6 @@ class stat_aggregator:
         if _use_parallel_write:
             import tempfile
             import shutil
-            import os
 
             tmp_base = os.environ.get("TMPDIR") or None
             parts_dir = tempfile.mkdtemp(prefix="scarab_csv_parts_", dir=tmp_base)
@@ -1422,6 +1493,21 @@ class stat_aggregator:
                     shm.unlink()
                 except Exception:
                     pass
+
+        def _finalize_output() -> str:
+            os.replace(outfile, final_outfile)
+            _write_analysis_schema_sidecar(
+                final_outfile,
+                experiment_file,
+                json_data,
+                workload_db_path,
+                expanded_tasks,
+                collected_task_records,
+                meta,
+                known_stats,
+                groups0,
+            )
+            return final_outfile
         # ---------------------------------------------------------------------
         # Step 9 (optional): Postprocess.
         #
@@ -1435,7 +1521,7 @@ class stat_aggregator:
 
         if not postprocess:
             _cleanup_shm()
-            return outfile
+            return _finalize_output()
 
         full_path = outfile
 
@@ -1599,7 +1685,7 @@ class stat_aggregator:
 
         print(f"INFO: Postprocess took: {time.time() - start_post} seconds")
         _cleanup_shm()
-        return full_path
+        return _finalize_output()
 
     # Plot one stat across multiple workloads
 

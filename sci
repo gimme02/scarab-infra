@@ -550,6 +550,186 @@ def handle_status_tui(
     )
 
 
+def load_sci_history():
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from scripts import sci_history  # type: ignore
+    return sci_history
+
+
+
+def run_sim_with_history(descriptor_name: str, dbg_override: Optional[int] = None) -> int:
+    history = load_sci_history()
+    descriptor_path, descriptor = read_descriptor(descriptor_name)
+    start_record = history.build_run_start(
+        repo_root=REPO_ROOT,
+        descriptor_name=descriptor_name,
+        descriptor_path_value=descriptor_path,
+        descriptor=descriptor,
+        argv=[str(Path(__file__).name), *sys.argv[1:]],
+    )
+    history.append_run_event(start_record, descriptor)
+
+    error: Optional[BaseException] = None
+    returncode = 0
+    try:
+        handle_descriptor_action(descriptor_name, "simulate", dbg_override=dbg_override)
+    except BaseException as exc:
+        error = exc
+        returncode = exc.code if isinstance(exc, SystemExit) and isinstance(exc.code, int) else 1
+    finally:
+        finish_record = history.build_run_finish(
+            start_record,
+            returncode=returncode,
+            error=str(error) if error else None,
+        )
+        history.append_run_event(finish_record, descriptor)
+
+    if error:
+        raise error
+    return 0
+
+
+
+def run_history(limit_arg: Optional[str]) -> int:
+    history = load_sci_history()
+    try:
+        limit = int(limit_arg) if limit_arg else 10
+    except ValueError:
+        print("--history expects an integer limit when a value is provided.")
+        return 1
+    if limit < 1:
+        print("--history limit must be >= 1.")
+        return 1
+    runs = history.load_runs(REPO_ROOT)
+    print(history.format_history(runs, limit=limit))
+    return 0
+
+
+
+def _run_status_probe_for_result(descriptor_name: str) -> Tuple[str, Dict[str, Any]]:
+    history = load_sci_history()
+    try:
+        proc = subprocess.run(
+            [str(REPO_ROOT / "sci"), "--status", descriptor_name],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            check=False,
+        )
+    except OSError as exc:
+        return str(exc), {"summary_present": False, "returncode": 127, "warnings": [str(exc)]}
+    return proc.stdout or "", history.status_probe(proc.stdout or "", proc.returncode)
+
+
+
+def run_result(
+    target: str,
+    *,
+    show_all: bool,
+    top: Optional[int],
+    ipc_type: str,
+    baseline_override: Optional[str],
+) -> int:
+    history = load_sci_history()
+    try:
+        descriptor_name, descriptor_path, source_run = history.resolve_result_target(REPO_ROOT, target)
+        descriptor = history.load_descriptor(descriptor_path)
+        baseline, comparators, selected_configs = history.resolve_baseline_and_comparators(
+            descriptor, baseline_override=baseline_override
+        )
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"Unable to resolve result target '{target}': {exc}")
+        return 1
+
+    if top is not None and top < 1:
+        print("--top must be >= 1.")
+        return 1
+
+    experiment_dir = history.experiment_dir(descriptor)
+    baseline_dir = experiment_dir / baseline.replace("/", "-")
+    if not baseline_dir.is_dir():
+        print(f"Baseline directory does not exist: {baseline_dir}")
+        return 1
+
+    compare_dirs: List[Path] = []
+    missing: List[str] = []
+    for name in comparators:
+        candidate = experiment_dir / name.replace("/", "-")
+        if candidate.is_dir():
+            compare_dirs.append(candidate)
+        else:
+            missing.append(name)
+    if comparators and not compare_dirs:
+        print("No comparator directories exist for this descriptor.")
+        if missing:
+            print("Missing comparators: " + ", ".join(missing))
+        return 1
+
+    compare_script = REPO_ROOT / "compare_ipc.py"
+    if not compare_script.is_file():
+        print(f"compare_ipc.py not found at {compare_script}")
+        return 1
+
+    status_text, status_info = _run_status_probe_for_result(str(descriptor_path.resolve().with_suffix("")))
+
+    cmd = [
+        sys.executable,
+        str(compare_script),
+        str(baseline_dir),
+        *[str(path) for path in compare_dirs],
+        "--ipc-type",
+        ipc_type,
+    ]
+    if show_all:
+        cmd.append("--all")
+    if top is not None:
+        cmd.extend(["--top", str(top)])
+
+    proc = subprocess.run(
+        cmd,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+
+    current_hash = history.file_sha256(descriptor_path)
+    hash_warning = None
+    if source_run and source_run.get("descriptor_hash") and source_run.get("descriptor_hash") != current_hash:
+        hash_warning = "descriptor hash changed since recorded run"
+
+    header = [
+        "SCI IPC comparison report",
+        f"target: {target}",
+        f"descriptor: {descriptor_name}",
+        f"descriptor_path: {descriptor_path}",
+        f"experiment_dir: {experiment_dir}",
+        f"baseline: {baseline}",
+        f"comparators: {', '.join(path.name for path in compare_dirs) if compare_dirs else 'none (absolute IPC mode)'}",
+        f"selected_configs: {', '.join(selected_configs)}",
+        f"ipc_type: {ipc_type}",
+        f"mode: {'all simpoints' if show_all else ('top ' + str(top) if top is not None else 'weighted benchmark aggregate')}",
+        f"compare_command: {' '.join(shlex.quote(part) for part in cmd)}",
+    ]
+    if missing:
+        header.append("missing_comparators: " + ", ".join(missing))
+    if hash_warning:
+        header.append("WARNING: " + hash_warning)
+    for warning in status_info.get("warnings", []):
+        header.append("STATUS WARNING: " + str(warning))
+
+    result_text = "\n".join(header).rstrip() + "\n\n" + (proc.stdout or "")
+    if proc.stderr:
+        result_text += "\n[stderr]\n" + proc.stderr
+    if status_text and not status_info.get("summary_present"):
+        result_text += "\n[status output]\n" + status_text
+
+    print(result_text)
+    return proc.returncode
+
+
+
 def confirm(prompt: str, *, default: bool) -> bool:
     if not sys.stdin.isatty():
         return default
@@ -4420,6 +4600,39 @@ def build_parser() -> argparse.ArgumentParser:
              "live per-simpoint progress.",
     )
     parser.add_argument(
+        "--history",
+        nargs="?",
+        const="10",
+        metavar="N",
+        help="Show recent sci simulation runs from the experiment history (default: 10).",
+    )
+    parser.add_argument(
+        "--result",
+        metavar="TARGET",
+        help="Run compare_ipc.py for a descriptor or history index such as 0 for the latest run.",
+    )
+    parser.add_argument(
+        "--top",
+        type=int,
+        help="With --result, compare only the top-N simpoints selected by compare_ipc.py.",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="With --result, show all simpoints instead of benchmark aggregation.",
+    )
+    parser.add_argument(
+        "--ipc-type",
+        choices=["periodic", "cumulative"],
+        default="periodic",
+        help="With --result, choose the IPC line consumed by compare_ipc.py (default: periodic).",
+    )
+    parser.add_argument(
+        "--baseline",
+        metavar="CONFIG",
+        help="With --result, use CONFIG as C0 instead of the descriptor's default baseline.",
+    )
+    parser.add_argument(
         "--debug-level",
         dest="debug_level",
         type=int,
@@ -4453,12 +4666,18 @@ def main() -> int:
         bool(args.collect_mem),
         bool(args.collect_stats),
         bool(args.perf_analyze),
+        args.history is not None,
+        bool(args.result),
         bool(args.kill),
         bool(args.status),
         bool(args.clean),
     ]
     if sum(requested) > 1:
         print("Use only one primary action per invocation.")
+        return 1
+
+    if (args.all or args.top is not None or args.ipc_type != "periodic" or args.baseline) and not args.result:
+        print("--all, --top, --ipc-type, and --baseline are only valid with --result.")
         return 1
 
     if args.tui and not args.status:
@@ -4484,6 +4703,12 @@ def main() -> int:
     ])
     if needs_env:
         reexec_in_conda_env()
+
+    if args.history is not None:
+        return run_history(args.history)
+    if args.result:
+        return run_result(args.result, show_all=args.all, top=args.top,
+                          ipc_type=args.ipc_type, baseline_override=args.baseline)
 
     if args.build_scarab:
         try:
@@ -4576,8 +4801,7 @@ def main() -> int:
             return 1
     if args.sim:
         try:
-            handle_descriptor_action(args.sim, "simulate", dbg_override=args.debug_level)
-            return 0
+            return run_sim_with_history(args.sim, dbg_override=args.debug_level)
         except (StepError, RuntimeError) as exc:
             print(exc)
             return 1

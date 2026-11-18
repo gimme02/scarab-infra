@@ -7,6 +7,7 @@ No third-party deps: speaks MCP JSON-RPC over stdin/stdout directly.
 import json
 import os
 import shlex
+from datetime import datetime
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +18,9 @@ PROTOCOL = "2024-11-05"
 
 # name -> (sci flag, help, needs descriptor, extra timeout)
 TOOLS = [
+    ("sci_trace",         "--trace",         "Collect traces defined in json/<descriptor>.json.",                                  True,  1800),
+    ("sci_result",        "--result",        "Compare IPC for a descriptor or recorded history index.",                            False, 600),
+    ("sci_history",       "--history",       "List recent sci simulation runs.",                                                   False, 300),
     ("sci_status",        "--status",        "Run/node status for a sweep. Call this right after a launch and on every check-in.", True,  600),
     ("sci_sim",           "--sim",           "Launch the simulations defined in json/<descriptor>.json. A configuration whose binary is named scarab_<githash> is checked out and built automatically when it is not already cached, so pin the hashes you want in the descriptor rather than building them yourself.", True,  1800),
     ("sci_build_scarab",  "--build-scarab",  "Build scarab from the current working tree for json/<descriptor>.json. Never invoke the compiler directly, and never loop this over commits: to run several commits, name each one scarab_<githash> in the descriptor and let sci_sim build them.", True,  3600),
@@ -62,6 +66,53 @@ LIST_SCHEMA = {
 }
 
 
+LAUNCH_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "descriptor": {"type": "string", "description": "Descriptor name without json/ or .json."},
+        "detach": {
+            "type": "boolean",
+            "description": "Launch in the background and log under logs/ (default true).",
+        },
+        "tail": {"type": "integer", "description": "For detach=false, return only the last N lines."},
+    },
+    "required": ["descriptor"],
+}
+RESULT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "target": {
+            "type": "string",
+            "description": "Descriptor name or history index such as 0 for the latest run.",
+        },
+        "baseline": {"type": "string", "description": "Optional configuration to use as C0."},
+        "all": {"type": "boolean", "description": "Show every simpoint instead of weighted workload aggregates."},
+        "top": {"type": "integer", "minimum": 1, "description": "Show the top N simpoints per workload."},
+        "ipc_type": {"type": "string", "enum": ["periodic", "cumulative"]},
+        "tail": {"type": "integer", "description": "Return only the last N lines (default 200, 0 = all)."},
+    },
+    "required": ["target"],
+}
+HISTORY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "limit": {"type": "integer", "minimum": 1, "description": "Maximum number of recent runs (default 10)."},
+        "tail": {"type": "integer", "description": "Return only the last N lines (default 200, 0 = all)."},
+    },
+    "required": [],
+}
+SPECIAL_SCHEMAS = {
+    "sci_result": RESULT_SCHEMA,
+    "sci_history": HISTORY_SCHEMA,
+}
+DETACHED_TOOLS = {"sci_sim", "sci_build_scarab", "sci_trace"}
+for _launch_tool in DETACHED_TOOLS:
+    SPECIAL_SCHEMAS[_launch_tool] = LAUNCH_SCHEMA
+
+
+
+
+
 def tool_defs():
     out = []
     for name, flag, desc, needs_desc, _ in TOOLS:
@@ -71,9 +122,37 @@ def tool_defs():
             "inputSchema": KILL_SCHEMA if name == "sci_kill"
             else SELECTOR_SCHEMA if name == "sci_fetch_traces"
             else LIST_SCHEMA if name == "sci_list_traces"
-            else DESC_SCHEMA if needs_desc else NOARG_SCHEMA,
+            else SPECIAL_SCHEMAS.get(name, DESC_SCHEMA if needs_desc else NOARG_SCHEMA),
         })
     return out
+
+
+def launch_detached(cmd):
+    """Launch like the cmk zsh `sim` wrapper: new session plus timestamped log."""
+    logs_dir = REPO / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    log_path = logs_dir / f"{stamp}.log"
+    suffix = 1
+    while log_path.exists():
+        log_path = logs_dir / f"{stamp}-{suffix}.log"
+        suffix += 1
+
+    try:
+        with log_path.open("ab", buffering=0) as log_handle:
+            process = subprocess.Popen(
+                cmd,
+                cwd=str(REPO),
+                stdin=subprocess.DEVNULL,
+                stdout=log_handle,
+                stderr=subprocess.STDOUT,
+                start_new_session=True,
+            )
+    except OSError as exc:
+        return True, f"failed to launch `{shlex.join(cmd)}`: {exc}"
+
+    return False, f"started: {shlex.join(cmd)}\npid: {process.pid}\nlog: {log_path}"
+
 
 
 def run_tool(name, args):
@@ -83,7 +162,35 @@ def run_tool(name, args):
     _, flag, _, needs_desc, timeout = entry
 
     cmd = [str(SCI), flag]
-    if needs_desc:
+    if name == "sci_result":
+        target = str((args or {}).get("target", "")).strip()
+        if not target:
+            return True, "missing required argument: target"
+        if target.endswith(".json"):
+            target = target[:-5]
+        cmd.append(Path(target).name)
+        if (args or {}).get("all"):
+            cmd.append("--all")
+        top = (args or {}).get("top")
+        if top is not None:
+            if not isinstance(top, int) or isinstance(top, bool) or top < 1:
+                return True, "top must be an integer >= 1"
+            cmd.extend(["--top", str(top)])
+        ipc_type = (args or {}).get("ipc_type")
+        if ipc_type is not None:
+            if ipc_type not in ("periodic", "cumulative"):
+                return True, "ipc_type must be periodic or cumulative"
+            cmd.extend(["--ipc-type", ipc_type])
+        baseline = (args or {}).get("baseline")
+        if baseline:
+            cmd.extend(["--baseline", str(baseline)])
+    elif name == "sci_history":
+        limit = (args or {}).get("limit")
+        if limit is not None:
+            if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+                return True, "limit must be an integer >= 1"
+            cmd.append(str(limit))
+    elif needs_desc:
         d = (args or {}).get("descriptor")
         if not d:
             return True, "missing required argument: descriptor"
@@ -106,6 +213,9 @@ def run_tool(name, args):
         selector = str((args or {}).get("selector") or "").strip()
         if selector:
             cmd.append(selector)
+
+    if name in DETACHED_TOOLS and (args or {}).get("detach", True):
+        return launch_detached(cmd)
 
     try:
         p = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True, timeout=timeout)
