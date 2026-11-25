@@ -33,6 +33,7 @@ from .utilities import (
         use_apptainer,
         )
 from .image_identity import image_tag_for
+from .launcher_identity import matches_launcher
 
 # Check if a container is running on local
 # Inputs: docker_prefix, job_name, user,
@@ -90,12 +91,6 @@ def print_status(user, job_name, docker_prefix_list, descriptor_data=None, workl
     )
 
 def kill_jobs(user, job_type, job_name, docker_prefix_list, infra_dir, dbg_lvl):
-    # Define the process name pattern
-    if job_type == "simulation":
-        pattern = re.compile(f"python3 -m scripts.run_simulation -dbg 3 -d {infra_dir}/json/{job_name}.json")
-    elif job_type == "trace":
-        pattern = re.compile(f"python3 -m scripts.run_trace -dbg 3 -d {infra_dir}/json/{job_name}.json")
-
     # Iterate over all processes
     found_process = []
     for proc in psutil.process_iter(attrs=['pid', 'name', 'username', 'cmdline']):
@@ -104,8 +99,8 @@ def kill_jobs(user, job_type, job_name, docker_prefix_list, infra_dir, dbg_lvl):
             cmdline = proc.info.get('cmdline', [])
             # Check if the process name matches the pattern and is run by the specified user
             if cmdline and isinstance(cmdline, list):
-                cmdline_str = " ".join(cmdline)
-                if pattern.match(cmdline_str) and proc.info.get('username') == user:
+                if (proc.info.get('username') == user and
+                        matches_launcher(cmdline, job_type, job_name, infra_dir)):
                     found_process.append(proc)
                     print(f"Found process {proc.info.get('name')} with PID {proc.info.get('pid')} running by {user}")
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
@@ -114,6 +109,12 @@ def kill_jobs(user, job_type, job_name, docker_prefix_list, infra_dir, dbg_lvl):
 
     print(str(len(found_process)) + "found.")
     if confirm_kill("Do you want to kill these processes?"):
+        # Stop every submitter before killing children, so the queue cannot refill.
+        for proc in found_process:
+            try:
+                proc.send_signal(signal.SIGSTOP)
+            except psutil.NoSuchProcess:
+                pass
         # Iterate over found processes
         for proc in found_process:
             try:
@@ -135,6 +136,7 @@ def kill_jobs(user, job_type, job_name, docker_prefix_list, infra_dir, dbg_lvl):
                 continue
     else:
         print("Operation canceled.")
+        return
 
     info(f"Clean up docker containers..", dbg_lvl)
     remove_docker_containers(docker_prefix_list, job_name, user, dbg_lvl)
