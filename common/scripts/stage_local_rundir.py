@@ -13,6 +13,8 @@
 
 import os
 import tempfile
+import shlex
+import subprocess
 
 
 def stage_local_rundir(bincmd):
@@ -24,7 +26,7 @@ def stage_local_rundir(bincmd):
     command line (e.g. ntest uses "resource/solver12.txt", gem5 uses Resource(...,".")),
     and those resolve only when drrun runs with this dir as CWD.
     """
-    binary = bincmd.split()[0]
+    binary = shlex.split(bincmd)[0]
     refdir = os.path.dirname(binary)
     if not os.path.isdir(refdir):
         # os.walk() on a missing dir yields nothing and raises nothing.
@@ -33,7 +35,7 @@ def stage_local_rundir(bincmd):
     dest = tempfile.mkdtemp(prefix="scarab_trace_",
                             dir=os.environ.get("SCARAB_RUN_LOCAL_TMP", "/tmp"))
     skip = os.path.basename(binary)
-    for root, _, files in os.walk(refdir):
+    for root, _, files in os.walk(refdir, followlinks=os.environ.get("SCARAB_PRIVATE_COPY") == "1"):
         rel = os.path.relpath(root, refdir)
         target_dir = dest if rel == "." else os.path.join(dest, rel)
         os.makedirs(target_dir, exist_ok=True)
@@ -41,8 +43,25 @@ def stage_local_rundir(bincmd):
             if root == refdir and name == skip:
                 # Skip the binary itself
                 continue
-            os.symlink(os.path.join(root, name), os.path.join(target_dir, name))
+            if os.environ.get("SCARAB_PRIVATE_COPY") == "1":
+                # Prefer copy-on-write when available; never modify shared inputs.
+                subprocess.run(["cp", "--reflink=auto", "--", os.path.join(root, name), os.path.join(target_dir, name)], check=True)
+                path = os.path.join(target_dir, name)
+                os.chmod(path, os.stat(path).st_mode | 0o600)
+            else:
+                os.symlink(os.path.join(root, name), os.path.join(target_dir, name))
     return dest
+
+
+def rewrite_local_command(bincmd, local_rundir):
+    """Keep the original executable but redirect absolute run-directory arguments."""
+    tokens = shlex.split(bincmd)
+    refdir = os.path.dirname(tokens[0]) + "/"
+    output = [shlex.quote(tokens[0])]
+    for token in tokens[1:]:
+        token = token.replace(refdir, local_rundir + "/")
+        output.append(token if token in ("<", ">", "2>", ">>") else shlex.quote(token))
+    return " ".join(output)
 
 
 if __name__ == "__main__":

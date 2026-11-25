@@ -48,6 +48,9 @@ def verify_descriptor(
     warn_existing_experiment=False,
     dbg_lvl=2,
 ):
+    from .cluster_only import require_complete
+    require_complete(descriptor_data, workloads_data)
+
     ## Check if the provided json describes all the valid data
 
     # Check the descriptor type

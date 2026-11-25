@@ -456,8 +456,11 @@ def trace_then_cluster(workload, suite, simpoint_home, bincmd, client_bincmd, si
 
 def cluster_only(workload, suite, simpoint_home, bincmd, client_bincmd, simpoint_mode, drio_args, clustering_userk):
     """Mode 4: fingerprint + cluster only (Phase 1 of parallel segment pipeline)."""
-    chunk_size = 10000000
-    seg_size = 10000000
+    seg_size = int(os.environ.get("SCARAB_SIMPOINT_SEGMENT_SIZE", "10000000"))
+    if seg_size <= 0:
+        raise ValueError("segment size must be positive")
+    chunk_size = seg_size
+    exec_only = os.environ.get("SCARAB_CLUSTER_ONLY_EXEC") == "1"
     try:
         os.makedirs(os.path.join(simpoint_home, workload, "fingerprint"), exist_ok=True)
         os.makedirs(os.path.join(simpoint_home, workload, "traces_simp"), exist_ok=True)
@@ -469,6 +472,8 @@ def cluster_only(workload, suite, simpoint_home, bincmd, client_bincmd, simpoint
         fingerprint_dir = os.path.join(workload_home, "fingerprint")
         segment_size_path = os.path.join(fingerprint_dir, "segment_size")
         if os.path.isfile(segment_size_path) and glob.glob(os.path.join(fingerprint_dir, "bbfp.*")):
+            if int(open(segment_size_path).read()) != seg_size:
+                raise ValueError("Existing fingerprint uses a different segment size")
             print("generate fingerprint.. skipped (already exists)")
         else:
             print("generate fingerprint..")
@@ -538,14 +543,25 @@ def cluster_only(workload, suite, simpoint_home, bincmd, client_bincmd, simpoint
                 clustering_cmd = f"{clustering_cmd} {clustering_userk}"
             subprocess.run([clustering_cmd], check=True, shell=True, stdin=open(os.devnull, 'r'))
 
-            print("adjusting oversized simpoints..")
-            replace_cmd = f"python3 /usr/local/bin/replace_oversized_simpoints.py {workload_home}"
-            subprocess.run([replace_cmd], check=True, shell=True)
+            if not exec_only:
+                print("adjusting oversized simpoints..")
+                replace_cmd = f"python3 /usr/local/bin/replace_oversized_simpoints.py {workload_home}"
+                subprocess.run([replace_cmd], check=True, shell=True)
 
             end_time = time.perf_counter()
             report_time("clustering", start_time, end_time)
 
-        print("cluster_only (mode 4) complete. Simpoints ready for parallel segment tracing.")
+        if exec_only:
+            bbv = [f for f in glob.glob(os.path.join(fingerprint_dir, "bbfp.*")) if not f.endswith(".inscount")]
+            lengths = {f: sum(bool(line.strip()) for line in open(f)) for f in bbv}
+            selected = max(lengths, key=lengths.get)
+            metadata = {"segment_size": seg_size, "max_k": int(clustering_userk),
+                        "bbv_segments": lengths[selected], "selected_bbv": os.path.basename(selected),
+                        "bbv_threads": len(bbv), "selection": "most_bbv_segments",
+                        "oversized_trace_replacement": False}
+            with open(os.path.join(workload_home, "cluster_only_complete.json"), "w") as f:
+                json.dump(metadata, f, indent=2)
+        print("cluster_only (mode 4) complete.")
     except Exception as e:
         raise e
 
@@ -1361,8 +1377,15 @@ if __name__ == "__main__":
     local_rundir = None
     if os.environ.get("SCARAB_COPY_LOCAL_RUNDIR") == "1":
         local_rundir = stage_local_rundir(bincmd)
+        if os.environ.get("SCARAB_PRIVATE_COPY") == "1":
+            from stage_local_rundir import rewrite_local_command
+            bincmd = rewrite_local_command(bincmd, local_rundir)
         os.chdir(local_rundir)
         print(f"SCARAB_COPY_LOCAL_RUNDIR: staged run dir data and chdir'd to {local_rundir}")
+
+    if os.environ.get("SCARAB_EXEC_UNLIMITED_STACK") == "1":
+        import resource
+        resource.setrlimit(resource.RLIMIT_STACK, (resource.RLIM_INFINITY, resource.RLIM_INFINITY))
 
     try:
         print("running run_simpoint_trace.py...")
@@ -1386,6 +1409,7 @@ if __name__ == "__main__":
             raise Exception("Invalid simpoint mode")
     except Exception as e:
         traceback.print_exc() # Print the full stack trace
+        sys.exit(1)
     finally:
         if local_rundir:
             shutil.rmtree(local_rundir, ignore_errors=True)

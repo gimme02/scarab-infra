@@ -98,3 +98,56 @@ sampling. Program-start execution is only a setup smoke until separate BBV and
 SimPoint work has been requested and completed.
 
 Official setup: https://www.spec.org/cpu2026/Docs/install-guide-unix.html
+
+## Standalone execution-driven SimPoints (`cluster_only`)
+
+Use a trace descriptor with `workload_manager: "manual"`, all
+`trace_configurations[].trace_type: "cluster_only"`, and
+`max_concurrent_workloads` (default 4). Each configuration requires positive
+`segment_size` (BBV interval) and `clustering_k` (maximum K), plus the usual
+suite/subsuite/workload, image and executable fields. Optional `run_name`
+is a unique directory/container key when suites have identical workload names.
+`source_workload` records the original program-start DB identity. Prefer a new
+subsuite for each sampling profile so old definitions and experiments remain valid.
+
+For a 50M warmup / 100M detailed / maxK20 profile, set:
+
+```json
+{"trace_type":"cluster_only", "segment_size":100000000,
+ "clustering_k":20, "warmup":50000000}
+```
+
+Warmup does not change BBV generation. In the subsequent simulation descriptor,
+set each simulation's `warmup` to 50000000. The registered exec `segment_size`
+sets the detailed interval to 100000000. Do not override `--inst_limit` or
+`--full_warmup` in configuration params: the exec runner computes the limit and
+clips warmup at program start. K is an upper bound; fewer clusters are normal.
+
+The SCI trace action prepares images serially, runs bounded parallel BBV jobs,
+and registers each successful input in `workloads_db.json` and the top-SimPoint
+DB. No memtrace or pinball is generated; execution subsequently fast-forwards
+from program start. Existing unrelated DB fields/modes are preserved. A new
+profile cannot overwrite another profile's existing SimPoints. Invalid or
+incomplete clustering output is not registered. The existing SCI convention is
+preserved: DB `cluster_id` is the zero-based instruction-region index from the
+first column of `opt.p`; `segment_id` is the cluster label from its second column.
+
+`sci_status` reports pending/running/registered/failed counts from
+`<root_dir>/simpoint_flow/<trace_name>/cluster_only_status.json`. Logs and the
+BBV/clustering metadata are retained per input. Some inputs may be registered
+while others remain incomplete. To prevent launching a partial suite, add
+`requires_cluster_only: ["<absolute path to cluster_only_status.json>"]` to the
+simulation descriptor. Verification requires every expected input to be
+registered and its profile hash to match the DB. Use a new descriptor version
+for retries; only unchanged profile registrations are idempotent.
+
+`SCARAB_COPY_LOCAL_RUNDIR=1 SCARAB_PRIVATE_COPY=1` gives fingerprinting a private
+writable copy of reference inputs and redirects absolute run-directory arguments.
+`SCARAB_EXEC_UNLIMITED_STACK=1` opts SPEC CPU2026 into its required stack setting.
+The BBV flow retains the existing longest-thread selection when a program creates
+multiple threads and records the thread count/selection in the completion
+metadata. Such workloads need review before treating the result as a complete
+multithreaded performance estimate. Standalone exec clustering keeps the original
+SimPoint choices; the 15M oversized *trace* substitution does not apply to 100M
+exec regions. The parallel Slurm trace pipeline's existing mode-4 behavior is
+unchanged; standalone DB registration currently supports the manual runner.

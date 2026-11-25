@@ -23,7 +23,7 @@ from .utilities import (
     require_aslr_disabled,
 )
 from .image_identity import image_tag_for
-from . import slurm_runner, local_runner
+from . import slurm_runner, local_runner, cluster_only
 
 client = docker.from_env()
 
@@ -56,6 +56,9 @@ def validate_tracing(trace_data, workload_db_path, dbg_lvl = 2):
             exit(1)
 
 def verify_descriptor(descriptor_data, workload_db_path, open_shell=False, dbg_lvl = 2):
+    if any(c.get("trace_type") == "cluster_only" for c in descriptor_data.get("trace_configurations", [])):
+        cluster_only.validate(descriptor_data)
+
     # Check the descriptor type
     if not descriptor_data["descriptor_type"]:
         err("Descriptor type must be 'trace' for a clustering/tracing descriptor", dbg_lvl)
@@ -244,6 +247,10 @@ def run_trace_command(descriptor_path, action, dbg_lvl=2, infra_dir=None):
                 slurm_runner.kill_jobs(user, trace_name, docker_image_list, dbg_lvl)
             return 0
 
+        if action == "info" and traces and all(c.get("trace_type") == "cluster_only" for c in traces):
+            cluster_only.print_status(descriptor_data)
+            return 0
+
         if action == "info":
             if workload_manager == "manual":
                 local_runner.print_status(user, trace_name, docker_image_list, dbg_lvl)
@@ -276,7 +283,9 @@ def run_trace_command(descriptor_path, action, dbg_lvl=2, infra_dir=None):
             raise RuntimeError("Descriptor verification failed") from exc
 
         require_aslr_disabled(dbg_lvl)
-        if workload_manager == "manual":
+        if traces and all(c.get("trace_type") == "cluster_only" for c in traces):
+            cluster_only.run(user, descriptor_data, workload_db_path, infra_dir, dbg_lvl)
+        elif workload_manager == "manual":
             local_runner.run_tracing(user, descriptor_data, workload_db_path, infra_dir, dbg_lvl)
         else:
             slurm_runner.run_tracing(user, descriptor_data, workload_db_path, infra_dir, dbg_lvl, descriptor_path=descriptor_path)

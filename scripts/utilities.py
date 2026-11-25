@@ -1912,7 +1912,7 @@ def write_trace_docker_command_to_file(user, local_uid, local_gid, docker_contai
                                                       simpoint_mode, drio_args, clustering_k,
                                                       segment_id=segment_id, cluster_id=cluster_id)
         with open(filename, "w") as f:
-            f.write("#!/bin/bash\n")
+            f.write("#!/bin/bash\nset -e\n")
             f.write(f"echo \"Tracing {workload}\"\n")
             f.write("echo \"Running on $(uname -n)\"\n")
             f.write(f"CONTAINER_NAME={docker_container_name}\n")
