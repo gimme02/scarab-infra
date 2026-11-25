@@ -485,6 +485,16 @@ def handle_descriptor_action(descriptor_name: str, action: str, dbg_override: Op
     def resolve_dbg(default: int) -> int:
         return dbg_override if dbg_override is not None else default
 
+    if dtype == "workload_setup":
+        setup = import_repo_module("scripts.workload_setup")
+        if action == "info":
+            setup.show_status(descriptor)
+            return
+        if action == "prepare":
+            setup.run(descriptor, REPO_ROOT, run_build_image)
+            return
+        raise StepError(f"Unsupported workload setup action: {action}")
+
     if dtype == "simulation":
         sim_module = import_repo_module("scripts.run_simulation")
         dbg_lvl = resolve_dbg(3 if action == "launch" else 2)
@@ -4490,6 +4500,10 @@ def build_parser() -> argparse.ArgumentParser:
              "$SCI_BUILDS_MAX_AGE_DAYS). Runs automatically on --build-scarab.",
     )
     parser.add_argument(
+        "--prepare-workload", metavar="DESCRIPTOR",
+        help="Prepare native SPEC2017 or GAPBS applications inside the SCI image.",
+    )
+    parser.add_argument(
         "--build-image",
         dest="build_image",
         metavar="WORKLOAD_GROUP",
@@ -4729,6 +4743,13 @@ def main() -> int:
         print(f"Pruned {count} cached binaries ({freed / 1e9:.1f} GB)")
         return 0
 
+    if args.prepare_workload:
+        try:
+            handle_descriptor_action(args.prepare_workload, "prepare")
+            return 0
+        except (StepError, RuntimeError, ValueError, OSError, subprocess.CalledProcessError) as exc:
+            print(exc)
+            return 1
     if args.build_image:
         try:
             return run_build_image(args.build_image)

@@ -33,7 +33,7 @@ class SciMcpTests(unittest.TestCase):
 
     def test_launch_tools_use_detached_schema(self):
         tools = {tool["name"]: tool for tool in sci_mcp.tool_defs()}
-        for name in ("sci_sim", "sci_build_scarab", "sci_trace"):
+        for name in ("sci_sim", "sci_build_scarab", "sci_trace", "sci_prepare_workload"):
             self.assertIn(name, tools)
             self.assertIn("detach", tools[name]["inputSchema"]["properties"])
 

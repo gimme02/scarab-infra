@@ -18,6 +18,7 @@ PROTOCOL = "2024-11-05"
 
 # name -> (sci flag, help, needs descriptor, extra timeout)
 TOOLS = [
+    ("sci_prepare_workload", "--prepare-workload", "Prepare native benchmark applications in an SCI-managed Docker image; inspect with sci_status.", True, 14400),
     ("sci_trace",         "--trace",         "Collect traces defined in json/<descriptor>.json.",                                  True,  1800),
     ("sci_result",        "--result",        "Compare IPC for a descriptor or recorded history index.",                            False, 600),
     ("sci_history",       "--history",       "List recent sci simulation runs.",                                                   False, 300),
@@ -105,7 +106,7 @@ SPECIAL_SCHEMAS = {
     "sci_result": RESULT_SCHEMA,
     "sci_history": HISTORY_SCHEMA,
 }
-DETACHED_TOOLS = {"sci_sim", "sci_build_scarab", "sci_trace"}
+DETACHED_TOOLS = {"sci_sim", "sci_build_scarab", "sci_trace", "sci_prepare_workload"}
 for _launch_tool in DETACHED_TOOLS:
     SPECIAL_SCHEMAS[_launch_tool] = LAUNCH_SCHEMA
 
