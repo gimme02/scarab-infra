@@ -69,3 +69,32 @@ References: upstream README and docs/README.add_workload.md;
 https://www.spec.org/cpu2017/Docs/install-guide-unix.html ;
 https://www.spec.org/cpu2017/Docs/runcpu.html ;
 https://github.com/sbeamer/gapbs .
+
+## SPEC CPU2026 candidate workloads
+
+`workload_setup` also accepts `"workload": "spec2026"`. Use the official CPU2026
+1.0.1 ISO, extracted to a dedicated source_dir, and the same application root;
+it installs as `application_dir/cpu2026`, alongside cpu2017 and gapbs.
+
+- `phase: "install"` runs the official installer and tool/source integrity checks.
+- `phase: "build"` uses the installed tree, builds intrate/fprate, creates ref/test
+  run directories, and exports `cpu2026/scarab-workloads.json` plus
+  `scarab-command-manifest.json` from the official reference commands.
+- Omit phase (or use `"all"`) to run both stages; source_dir is required for
+  install/all. Build-only does not need the ISO mount.
+
+The compiler config is derived from the ISO's Example-gcc-linux-x86.cfg with
+C18/C++17/Fortran-2018, its GCC 9 compatibility branch, exec-m64 label, copies=1,
+and `-O2 -march=x86-64 -fno-tree-vectorize -no-pie`. The shared spec2017 image
+supplies GCC/G++/GFortran 9.4.0; its image name does not select the benchmark suite.
+The setup script raises the stack limit as recommended by SPEC. Exported
+workloads also set SCARAB_EXEC_UNLIMITED_STACK=1 so the exec runner inherits an
+unlimited stack; exec_stack_limit.txt records the applied runtime value.
+
+The exported definitions are additive `spec2026/exec_rate_int` and
+`spec2026/exec_rate_fp` entries. Import them without replacing other suites.
+They have no SimPoint offsets/weights and make no claim of representative
+sampling. Program-start execution is only a setup smoke until separate BBV and
+SimPoint work has been requested and completed.
+
+Official setup: https://www.spec.org/cpu2026/Docs/install-guide-unix.html

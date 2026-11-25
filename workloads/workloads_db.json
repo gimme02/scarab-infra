@@ -32323,6 +32323,1810 @@
         }
       },
       "_scarab_sim_githash":"de1ffa2"
+    },
+    "exec_rate_int":{
+      "stockfish_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/706.stockfish_r/run/run_base_refrate_exec-m64.0000/stockfish_base.exec-m64 bench 1600 1 26 spec_ref_pos_1to6.fen depth classical",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"706.stockfish_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "stockfish_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/706.stockfish_r/run/run_base_refrate_exec-m64.0000/stockfish_base.exec-m64 bench 1600 1 26 spec_ref_pos_1to6.fen depth nnue",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"706.stockfish_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "stockfish_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/706.stockfish_r/run/run_base_refrate_exec-m64.0000/stockfish_base.exec-m64 bench 1600 1 26 spec_ref_pos_7to11.fen depth nnue",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"706.stockfish_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ntest_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/707.ntest_r/run/run_base_refrate_exec-m64.0000/ntest_r_base.exec-m64 Othello.154.ggf 20 16",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"707.ntest_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "sqlite_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/708.sqlite_r/run/run_base_refrate_exec-m64.0000/sqlite_r_base.exec-m64 --memdb --size 2000 --testset main --verify",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"708.sqlite_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "sqlite_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/708.sqlite_r/run/run_base_refrate_exec-m64.0000/sqlite_r_base.exec-m64 --memdb --size 2000 --testset cte --verify",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"708.sqlite_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "sqlite_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/708.sqlite_r/run/run_base_refrate_exec-m64.0000/sqlite_r_base.exec-m64 --memdb --size 1000 --testset fp --verify",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"708.sqlite_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f randomMesh.ini -c General",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c OneFifo",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c TandemFifos",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c SmallCQN",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_5":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c Ring",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":5,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_6":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c Terminal",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":6,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_7":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c CallCenter",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":7,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_8":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c ForkJoin",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":8,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_9":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c ResourceAllocation",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":9,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "omnetpp_r_10":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/710.omnetpp_r/run/run_base_refrate_exec-m64.0000/omnetpp_r_base.exec-m64 -f queuenet.ini -c AllocDealloc",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"710.omnetpp_r",
+          "command_index":10,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "cpython_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/714.cpython_r/run/run_base_refrate_exec-m64.0000/cpython_r_base.exec-m64 -I -B coreml_pb.py -i 2 -a -m Resnet50Headless.mlmodel -d 10",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"714.cpython_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "cpython_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/714.cpython_r/run/run_base_refrate_exec-m64.0000/cpython_r_base.exec-m64 -I -B coreml_pb.py -i 5 -a -c -m MobileNetV2.mlmodel -d 20",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"714.cpython_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "cpython_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/714.cpython_r/run/run_base_refrate_exec-m64.0000/cpython_r_base.exec-m64 -I -B dna_bench.py 600000",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"714.cpython_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gcc_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/721.gcc_r/run/run_base_refrate_exec-m64.0000/cc1_r_base.exec-m64 gcc-pp.c -O2 -fpic -o gcc-pp.c.opts-O2_-fpic.s",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"721.gcc_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gcc_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/721.gcc_r/run/run_base_refrate_exec-m64.0000/cc1_r_base.exec-m64 gcc-smaller.c -O3 -fipa-pta -o gcc-smaller.c.opts-O3_-fipa-pta.s",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"721.gcc_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gcc_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/721.gcc_r/run/run_base_refrate_exec-m64.0000/cc1_r_base.exec-m64 ref32.c -O3 -finline-limit=12000 -fno-tree-vrp -o ref32.c.opts-O3_-finline-limit_12000_-fno-tree-vrp.s",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"721.gcc_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "llvm_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/723.llvm_r/run/run_base_refrate_exec-m64.0000/llvm-opt_r_base.exec-m64 transformsplus.bc -S -O3 -mcpu=pwr9 --sha512 -o transformsplus.bc.opts-S_-O3_-mcpu_pwr9.ll",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"723.llvm_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "llvm_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/723.llvm_r/run/run_base_refrate_exec-m64.0000/llvm-opt_r_base.exec-m64 codegen.bc -S -O3 -mcpu=pwr9 --sha512 -o codegen.bc.opts-S_-O3_-mcpu_pwr9.ll",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"723.llvm_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "cppcheck_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/727.cppcheck_r/run/run_base_refrate_exec-m64.0000/cppcheck_r_base.exec-m64 --force 738-diamond-record.cpp --checkers-report=738_report.txt --enable=all --output-file=738_bogey.txt --platform=unix64",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"727.cppcheck_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "cppcheck_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/727.cppcheck_r/run/run_base_refrate_exec-m64.0000/cppcheck_r_base.exec-m64 --force 747-dealii-data_out_base.cc --checkers-report=747_report.txt --enable=all --output-file=747_bogey.txt --platform=unix64",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"727.cppcheck_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "cppcheck_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/727.cppcheck_r/run/run_base_refrate_exec-m64.0000/cppcheck_r_base.exec-m64 --force 770-7z-SystemPage.cpp --checkers-report=770_report.txt --output-file=770_bogey.txt --platform=unix64",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"727.cppcheck_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "abc_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/729.abc_r/run/run_base_refrate_exec-m64.0000/abc_r_base.exec-m64 -F twoexact.in",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"729.abc_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "abc_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/729.abc_r/run/run_base_refrate_exec-m64.0000/abc_r_base.exec-m64 -F beem6-fraig.in",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"729.abc_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "abc_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/729.abc_r/run/run_base_refrate_exec-m64.0000/abc_r_base.exec-m64 -F mem_ctrl.in",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"729.abc_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "abc_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/729.abc_r/run/run_base_refrate_exec-m64.0000/abc_r_base.exec-m64 -F vga_lcd_miter.in",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"729.abc_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "abc_r_5":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/729.abc_r/run/run_base_refrate_exec-m64.0000/abc_r_base.exec-m64 -F mcml.in",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"729.abc_r",
+          "command_index":5,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "abc_r_6":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/729.abc_r/run/run_base_refrate_exec-m64.0000/abc_r_base.exec-m64 -F des_system90.in",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"729.abc_r",
+          "command_index":6,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "vpr_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/734.vpr_r/run/run_base_refrate_exec-m64.0000/vpr_base.exec-m64 stratixiv_arch.timing.xml JPEG_stratixiv_arch_timing.blif --RL_agent_placement off --place_algorithm bounding_box --max_criticality 0.0 --init_t 512 --alpha_t 0.75 --exit_t 1 --router_initial_timing all_critical --routing_failure_predictor off --route_chan_width 300 --max_router_iterations 20 --router_lookahead classic --initial_pres_fac 1.0 --pres_fac_mult 2.0 --astar_fac 1.5 --router_profiler_astar_fac 1.5 --seed 3 --sdc_file JPEG_stratixiv_arch_timing.sdc --pack_verbosity 0 --netlist_verbosity 0 --base_cost_type demand_only --inner_num 4 --read_initial_place_file ref_JPEG_stratixiv_arch_timing.init.place --place",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"734.vpr_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "vpr_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/734.vpr_r/run/run_base_refrate_exec-m64.0000/vpr_base.exec-m64 stratixiv_arch.timing.xml JPEG_stratixiv_arch_timing.blif --place_algorithm bounding_box --place_static_notiming_move_prob 50 25 25 --max_criticality 0.0 --router_initial_timing all_critical --routing_failure_predictor off --route_chan_width 300 --max_router_iterations 20 --router_lookahead classic --initial_pres_fac 1.0 --pres_fac_mult 2.0 --astar_fac 1.5 --router_profiler_astar_fac 1.5 --seed 3 --sdc_file JPEG_stratixiv_arch_timing.sdc --pack_verbosity 0 --netlist_verbosity 0 --base_cost_type demand_only --place_file ref_JPEG_stratixiv_arch_timing.place --analysis --route",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"734.vpr_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "vpr_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/734.vpr_r/run/run_base_refrate_exec-m64.0000/vpr_base.exec-m64 stratixiv_arch.timing.xml smithwaterman_stratixiv_arch_timing.blif --RL_agent_placement off --place_algorithm bounding_box --max_criticality 0.0 --init_t 512 --alpha_t 0.75 --exit_t 1 --router_initial_timing all_critical --routing_failure_predictor off --route_chan_width 300 --max_router_iterations 20 --router_lookahead classic --initial_pres_fac 1.0 --pres_fac_mult 2.0 --astar_fac 1.5 --router_profiler_astar_fac 1.5 --seed 3 --sdc_file smithwaterman_stratixiv_arch_timing.sdc --pack_verbosity 0 --netlist_verbosity 0 --base_cost_type demand_only --inner_num 1.8 --read_initial_place_file ref_smithwaterman_stratixiv_arch_timing.init.place --place",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"734.vpr_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "vpr_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/734.vpr_r/run/run_base_refrate_exec-m64.0000/vpr_base.exec-m64 stratixiv_arch.timing.xml smithwaterman_stratixiv_arch_timing.blif --place_algorithm bounding_box --place_static_notiming_move_prob 50 25 25 --max_criticality 0.0 --router_initial_timing all_critical --routing_failure_predictor off --route_chan_width 300 --max_router_iterations 20 --router_lookahead classic --initial_pres_fac 1.0 --pres_fac_mult 2.0 --astar_fac 1.5 --router_profiler_astar_fac 1.5 --seed 3 --sdc_file smithwaterman_stratixiv_arch_timing.sdc --pack_verbosity 0 --netlist_verbosity 0 --base_cost_type demand_only --place_file ref_smithwaterman_stratixiv_arch_timing.place --analysis --route",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"734.vpr_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gem5_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/735.gem5_r/run/run_base_refrate_exec-m64.0000/gem5sim_base.exec-m64 --stats-file=run_riscv_boot.py_o3_10_--max-ticks_10_000_000_000.stats.txt run_riscv_boot.py o3 10 --max-ticks 10_000_000_000",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"735.gem5_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gem5_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/735.gem5_r/run/run_base_refrate_exec-m64.0000/gem5sim_base.exec-m64 --stats-file=run_riscv_boot.py_timing_4_--max-ticks_20_000_000_000.stats.txt run_riscv_boot.py timing 4 --max-ticks 20_000_000_000",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"735.gem5_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gem5_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/735.gem5_r/run/run_base_refrate_exec-m64.0000/gem5sim_base.exec-m64 --stats-file=synthetic_traffic.py_LinearGenerator_21.stats.txt synthetic_traffic.py LinearGenerator 21",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"735.gem5_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gem5_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/735.gem5_r/run/run_base_refrate_exec-m64.0000/gem5sim_base.exec-m64 --stats-file=synthetic_traffic.py_LinearGenerator_74_--ruby.stats.txt synthetic_traffic.py LinearGenerator 74 --ruby",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"735.gem5_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "sealcrypto_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/750.sealcrypto_r/run/run_base_refrate_exec-m64.0000/sealcrypto_r_base.exec-m64 refrate ecuador_province_capitals_refrate.csv Galapagos",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"750.sealcrypto_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ns3_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/753.ns3_r/run/run_base_refrate_exec-m64.0000/ns3_r_base.exec-m64 mobile-scenario --simTimeMinutes=3 --RngSeed=1 --RngRun=1",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"753.ns3_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ns3_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/753.ns3_r/run/run_base_refrate_exec-m64.0000/ns3_r_base.exec-m64 tcp-pacing --simulationEndTime=500 --useEcn=false --RngSeed=1 --RngRun=1",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"753.ns3_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ns3_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/753.ns3_r/run/run_base_refrate_exec-m64.0000/ns3_r_base.exec-m64 lena-radio-link-failure --numberOfEnbs=2 --interSiteDistance=800 --simTime=200 --RngSeed=1 --RngRun=1",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"753.ns3_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ns3_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/753.ns3_r/run/run_base_refrate_exec-m64.0000/ns3_r_base.exec-m64 dctcp-example --enableSwitchEcn=true --flowStartupWindow=0.4 --convergenceTime=0.4 --measurementWindow=0.4 --RngSeed=1 --RngRun=1",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"753.ns3_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ns3_r_5":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/753.ns3_r/run/run_base_refrate_exec-m64.0000/ns3_r_base.exec-m64 wifi-mixed-network --isUdp=0 --payloadSize=3072 --simulationTime=25 --RngSeed=1 --RngRun=1",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"753.ns3_r",
+          "command_index":5,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ns3_r_6":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/753.ns3_r/run/run_base_refrate_exec-m64.0000/ns3_r_base.exec-m64 wifi-eht-network --simulationTime=0.2 --frequency=5 --useRts=1 --minExpectedThroughput=6 --maxExpectedThroughput=547 --RngSeed=1 --RngRun=1",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"753.ns3_r",
+          "command_index":6,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "zstd_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/777.zstd_r/run/run_base_refrate_exec-m64.0000/zstd_base.exec-m64 -b3 -e3 --verbose -i40 cld.tar",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"777.zstd_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "zstd_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/777.zstd_r/run/run_base_refrate_exec-m64.0000/zstd_base.exec-m64 -b5 -e5 --verbose -i25 cld.tar",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"777.zstd_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "zstd_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/777.zstd_r/run/run_base_refrate_exec-m64.0000/zstd_base.exec-m64 -b7 -e7 --verbose -i12 cld.tar",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"777.zstd_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "zstd_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/777.zstd_r/run/run_base_refrate_exec-m64.0000/zstd_base.exec-m64 -b10 -e10 --verbose -i6 cld.tar",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"777.zstd_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "zstd_r_5":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/777.zstd_r/run/run_base_refrate_exec-m64.0000/zstd_base.exec-m64 -b14 -e14 --verbose -i4 cld.tar",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"777.zstd_r",
+          "command_index":5,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "zstd_r_6":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/777.zstd_r/run/run_base_refrate_exec-m64.0000/zstd_base.exec-m64 -b16 -e16 --verbose -i1 cld.tar",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"777.zstd_r",
+          "command_index":6,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "zstd_r_7":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/777.zstd_r/run/run_base_refrate_exec-m64.0000/zstd_base.exec-m64 -b18 -e18 --verbose -i1 cld.tar",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"777.zstd_r",
+          "command_index":7,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "zstd_r_8":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/777.zstd_r/run/run_base_refrate_exec-m64.0000/zstd_base.exec-m64 -b19 -e19 --verbose -i1 cld.tar",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"777.zstd_r",
+          "command_index":8,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      }
+    },
+    "exec_rate_fp":{
+      "cactus_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/709.cactus_r/run/run_base_refrate_exec-m64.0000/cactus_base.exec-m64 ShiftedGaugeWave.par",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"709.cactus_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "palm_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/722.palm_r/run/run_base_refrate_exec-m64.0000/palm_r_base.exec-m64 < runfile_atmos",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"722.palm_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "astcenc_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/731.astcenc_r/run/run_base_refrate_exec-m64.0000/astcenc_r_base.exec-m64 ref-inputs-linear.txt",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"731.astcenc_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "astcenc_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/731.astcenc_r/run/run_base_refrate_exec-m64.0000/astcenc_r_base.exec-m64 ref-inputs-hdr.txt",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"731.astcenc_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "astcenc_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/731.astcenc_r/run/run_base_refrate_exec-m64.0000/astcenc_r_base.exec-m64 ref-inputs-precision.txt",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"731.astcenc_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ocio_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/736.ocio_r/run/run_base_refrate_exec-m64.0000/ocioperf_base.exec-m64 --spec-validation-offset 101 --spec-validation-stride 17 --spec-validation-pixels 131 --bitdepths ui16 ui16 --iter 100 --test -1 --transform ctf/lut1d_halfdom.ctf",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"736.ocio_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ocio_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/736.ocio_r/run/run_base_refrate_exec-m64.0000/ocioperf_base.exec-m64 --spec-validation-offset 202 --spec-validation-stride 19 --spec-validation-pixels 132 --bitdepths ui16 f32 --iter 200 --8kres --test 0 --transform ctf/mntr_srgb_identity.ctf",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"736.ocio_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ocio_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/736.ocio_r/run/run_base_refrate_exec-m64.0000/ocioperf_base.exec-m64 --spec-validation-offset 303 --spec-validation-stride 23 --spec-validation-pixels 133 --bitdepths f32 f32 --iter 20 --8kres --test -1 --transform clf/aces_to_video_with_look.clf",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"736.ocio_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "ocio_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/736.ocio_r/run/run_base_refrate_exec-m64.0000/ocioperf_base.exec-m64 --spec-validation-offset 404 --spec-validation-stride 29 --spec-validation-pixels 134 --bitdepths f32 f32 --iter 25 --test -1 --transform clf/heavy_transform.clf",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"736.ocio_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gmsh_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/737.gmsh_r/run/run_base_refrate_exec-m64.0000/gmsh_r_base.exec-m64 -option gmsh.opts -nt 0 choi.geo",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"737.gmsh_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gmsh_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/737.gmsh_r/run/run_base_refrate_exec-m64.0000/gmsh_r_base.exec-m64 -option gmsh.opts -nt 0 mediterranean.geo",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"737.gmsh_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gmsh_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/737.gmsh_r/run/run_base_refrate_exec-m64.0000/gmsh_r_base.exec-m64 -option gmsh.opts -nt 0 projection.geo",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"737.gmsh_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gmsh_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/737.gmsh_r/run/run_base_refrate_exec-m64.0000/gmsh_r_base.exec-m64 -option gmsh.opts -nt 0 gasdis.geo",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"737.gmsh_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gmsh_r_5":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/737.gmsh_r/run/run_base_refrate_exec-m64.0000/gmsh_r_base.exec-m64 -option gmsh.opts -nt 0 Torus.geo",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"737.gmsh_r",
+          "command_index":5,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gmsh_r_6":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/737.gmsh_r/run/run_base_refrate_exec-m64.0000/gmsh_r_base.exec-m64 -option gmsh.opts -nt 0 spec.geo -clscale 0.175 -algo del2d -algo hxt",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"737.gmsh_r",
+          "command_index":6,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "gmsh_r_7":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/737.gmsh_r/run/run_base_refrate_exec-m64.0000/gmsh_r_base.exec-m64 -option gmsh.opts -nt 0 p19.geo",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"737.gmsh_r",
+          "command_index":7,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "flightdm_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/748.flightdm_r/run/run_base_refrate_exec-m64.0000/JSBSim_base.exec-m64 --nohighlight scripts/weather-balloon2.xml",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"748.flightdm_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "flightdm_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/748.flightdm_r/run/run_base_refrate_exec-m64.0000/JSBSim_base.exec-m64 --nohighlight scripts/B747_script1.xml",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"748.flightdm_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "flightdm_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/748.flightdm_r/run/run_base_refrate_exec-m64.0000/JSBSim_base.exec-m64 --nohighlight scripts/x153.xml",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"748.flightdm_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "flightdm_r_4":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/748.flightdm_r/run/run_base_refrate_exec-m64.0000/JSBSim_base.exec-m64 --nohighlight scripts/c3104.xml",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"748.flightdm_r",
+          "command_index":4,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "flightdm_r_5":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/748.flightdm_r/run/run_base_refrate_exec-m64.0000/JSBSim_base.exec-m64 --nohighlight scripts/ah1s_flight_test.xml",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"748.flightdm_r",
+          "command_index":5,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "flightdm_r_6":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/748.flightdm_r/run/run_base_refrate_exec-m64.0000/JSBSim_base.exec-m64 --nohighlight scripts/ball_orbit_g_torque.xml",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"748.flightdm_r",
+          "command_index":6,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "flightdm_r_7":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/748.flightdm_r/run/run_base_refrate_exec-m64.0000/JSBSim_base.exec-m64 --nohighlight scripts/ball_orbit_g_torque2.xml",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"748.flightdm_r",
+          "command_index":7,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "flightdm_r_8":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/748.flightdm_r/run/run_base_refrate_exec-m64.0000/JSBSim_base.exec-m64 --nohighlight scripts/ball_orbit.xml",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"748.flightdm_r",
+          "command_index":8,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "fotonik3d_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/749.fotonik3d_r/run/run_base_refrate_exec-m64.0000/fotonik3d_r_base.exec-m64",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"749.fotonik3d_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "roms_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/765.roms_r/run/run_base_refrate_exec-m64.0000/roms_r_base.exec-m64 < roms_benchmark2.in.x",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"765.roms_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "femflow_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/766.femflow_r/run/run_base_refrate_exec-m64.0000/femflow_r_base.exec-m64 refrate.prm",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"766.femflow_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "nest_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/767.nest_r/run/run_base_refrate_exec-m64.0000/nest_r_base.exec-m64 cuba_stdp.sli",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"767.nest_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "nest_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/767.nest_r/run/run_base_refrate_exec-m64.0000/nest_r_base.exec-m64 structural_plasticity_benchmark.sli",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"767.nest_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "nest_r_3":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/767.nest_r/run/run_base_refrate_exec-m64.0000/nest_r_base.exec-m64 ArtificialSynchrony.sli",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"767.nest_r",
+          "command_index":3,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "marian_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/772.marian_r/run/run_base_refrate_exec-m64.0000/marian-decoder_base.exec-m64 --cpu-threads 1 -m model.alphas.npz -v vocab.spm vocab.spm --beam-size 1 --mini-batch 32 --maxi-batch 100 --maxi-batch-sort src -w 512 --skip-cost --gemm-type intgemm8 --intgemm-options precomputed-alpha standard-only --quiet --quiet-translation -i TildeMODEL-spec.en --log TildeMODEL-spec.log --log-level off -o TildeMODEL-spec.out",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"772.marian_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "marian_r_2":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/772.marian_r/run/run_base_refrate_exec-m64.0000/marian-decoder_base.exec-m64 --cpu-threads 1 -m model.alphas.npz -v vocab.spm vocab.spm --beam-size 1 --mini-batch 32 --maxi-batch 100 --maxi-batch-sort src -w 512 --skip-cost --gemm-type intgemm8 --intgemm-options precomputed-alpha standard-only --quiet --quiet-translation -i EuroPat-spec.en --log EuroPat-spec.log --log-level off -o EuroPat-spec.out",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"772.marian_r",
+          "command_index":2,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      },
+      "lbm_r":{
+        "simulation":{
+          "prioritized_mode":"exec",
+          "exec":{
+            "image_name":"spec2017",
+            "segment_size":10000000,
+            "env_vars":"SCARAB_EXEC_UNLIMITED_STACK=1 SCARAB_COPY_LOCAL_RUNDIR=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0",
+            "binary_cmd":"\\$tmpdir/application/cpu2026/benchspec/CPU/782.lbm_r/run/run_base_refrate_exec-m64.0000/lbm_r_base.exec-m64 900 reference.dat 0 0 200_200_130_ldc.of",
+            "client_bincmd":null
+          }
+        },
+        "native_provenance":{
+          "profile":"exec_v001",
+          "spec_version":"1.0.1",
+          "benchmark":"782.lbm_r",
+          "command_index":1,
+          "simpoints":"not_generated",
+          "sampling":"program_start_only"
+        }
+      }
     }
   },
   "geekbench":{

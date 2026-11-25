@@ -1,4 +1,4 @@
-"""SCI-managed preparation of native SPEC2017 and GAPBS applications."""
+"""SCI-managed preparation of native SPEC2017, SPEC2026 and GAPBS applications."""
 import fcntl
 import getpass
 import hashlib
@@ -13,8 +13,8 @@ from pathlib import Path
 def validate(d):
     if d.get('descriptor_type') != 'workload_setup':
         raise ValueError('Expected descriptor_type=workload_setup')
-    if d.get('workload') not in ('spec2017', 'gapbs'):
-        raise ValueError('Supported workloads: spec2017, gapbs')
+    if d.get('workload') not in ('spec2017', 'spec2026', 'gapbs'):
+        raise ValueError('Supported workloads: spec2017, spec2026, gapbs')
     if not re.fullmatch(r'[A-Za-z0-9_-]+', d.get('experiment', '')):
         raise ValueError('Invalid experiment name')
     for key in ('root_dir', 'application_dir'):
@@ -22,12 +22,13 @@ def validate(d):
         if not path.is_absolute() or len(path.parts) < 4:
             raise ValueError('Use a dedicated absolute ' + key)
     phase = d.get('phase', 'all')
-    if phase not in ('all', 'inputs') or (phase == 'inputs' and d['workload'] != 'spec2017'):
-        raise ValueError('phase=inputs is only supported for installed SPEC2017')
+    phases = {'spec2017': ('all', 'inputs'), 'spec2026': ('all', 'install', 'build'), 'gapbs': ('all',)}
+    if phase not in phases[d['workload']]:
+        raise ValueError('Unsupported preparation phase for ' + d['workload'])
     jobs = d.get('jobs', 6)
     if isinstance(jobs, bool) or not isinstance(jobs, int) or not 1 <= jobs <= 16:
         raise ValueError('jobs must be an integer from 1 to 16')
-    if d['workload'] == 'spec2017' and phase == 'all':
+    if d['workload'] in ('spec2017', 'spec2026') and phase in ('all', 'install'):
         src = Path(d['source_dir'])
         if not src.is_absolute() or not (src / 'install.sh').is_file():
             raise ValueError('source_dir must be the extracted SPEC ISO')
@@ -68,9 +69,9 @@ def run(d, repo, build_image):
                    '--mount',f'type=bind,source={repo},target=/scarab_infra,readonly=true',
                    '-e','HOME=/tmp','-e','OMP_NUM_THREADS=1','-e','MKL_NUM_THREADS=1',
                    '-e','OPENBLAS_NUM_THREADS=1']
-            if d['workload']=='spec2017' and d.get('phase', 'all') == 'all':
+            if d['workload'] in ('spec2017', 'spec2026') and d.get('phase', 'all') in ('all', 'install'):
                 cmd += ['--mount',f"type=bind,source={d['source_dir']},target=/setup_source,readonly=true"]
-            cmd += [image,'/bin/bash','/scarab_infra/common/scripts/'+script,str(jobs)]
+            cmd += [image,'/bin/bash','/scarab_infra/common/scripts/'+script,str(jobs),d.get('phase', 'all')]
             record.update(state='running',image=image,command=cmd); write()
             subprocess.run(cmd, check=True)
             record.update(state='completed',finished_at=now()); write()

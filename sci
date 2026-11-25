@@ -4501,7 +4501,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--prepare-workload", metavar="DESCRIPTOR",
-        help="Prepare native SPEC2017 or GAPBS applications inside the SCI image.",
+        help="Prepare native SPEC2017, SPEC2026 or GAPBS applications inside the SCI image.",
     )
     parser.add_argument(
         "--build-image",

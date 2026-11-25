@@ -87,6 +87,12 @@ fi
 
 cd "$RUNDIR"
 
+# SPEC CPU2026 recommends an unlimited main-thread stack. Opt in per workload.
+if [ "${SCARAB_EXEC_UNLIMITED_STACK:-0}" = "1" ]; then
+  ulimit -s unlimited || exit 1
+  ulimit -s > "$OUTDIR/$segID/exec_stack_limit.txt"
+fi
+
 roiStart=$(( $segID * $SEGSIZE + 1 ))
 roiEnd=$(( $segID * $SEGSIZE + $SEGSIZE ))
 

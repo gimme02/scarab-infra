@@ -26,3 +26,15 @@ class WorkloadSetupTests(unittest.TestCase):
         self.assertEqual(validate(d),4)
         d['phase']='unknown'
         with self.assertRaises(ValueError): validate(d)
+
+    def test_spec2026_install_requires_media(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=self.descriptor();d.update(workload='spec2026',phase='install',source_dir=tmp)
+            with self.assertRaises(ValueError):validate(d)
+            (Path(tmp)/'install.sh').touch()
+            self.assertEqual(validate(d),4)
+    def test_spec2026_build_without_media(self):
+        d=self.descriptor();d.update(workload='spec2026',phase='build')
+        self.assertEqual(validate(d),4)
+        d['phase']='inputs'
+        with self.assertRaises(ValueError):validate(d)
