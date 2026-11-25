@@ -156,6 +156,25 @@ def register(config, directory, db_path):
     return merged
 
 
+def mark_stopped(desc):
+    """Reconcile an acknowledged SCI stop; never erase completed registrations."""
+    directory = flow_dir(desc)
+    path = directory / 'cluster_only_status.json'
+    if not path.exists():
+        return
+    with open(directory / '.cluster_only.lock', 'a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        state = json.loads(path.read_text())
+        if state['state'] in ('completed', 'failed', 'stopped'):
+            return
+        stamp = now()
+        for row in state['workloads'].values():
+            if row['state'] == 'running':
+                row.update(state='interrupted', stopped_at=stamp)
+        state.update(state='stopped', stopped_at=stamp)
+        atomic_json(path, state)
+
+
 def print_status(desc):
     path = flow_dir(desc) / 'cluster_only_status.json'
     if not path.exists():

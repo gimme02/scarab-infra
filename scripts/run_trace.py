@@ -242,7 +242,11 @@ def run_trace_command(descriptor_path, action, dbg_lvl=2, infra_dir=None):
     try:
         if action == "kill":
             if workload_manager == "manual":
-                local_runner.kill_jobs(user, "trace", trace_name, docker_image_list, infra_dir, dbg_lvl)
+                stopped = local_runner.kill_jobs(user, "trace", trace_name, docker_image_list, infra_dir, dbg_lvl)
+                if stopped and traces and all(c.get("trace_type") == "cluster_only" for c in traces):
+                    if local_runner.check_docker_container_running(docker_image_list, trace_name, user, dbg_lvl):
+                        raise RuntimeError("Cluster-only containers remain after stop")
+                    cluster_only.mark_stopped(descriptor_data)
             else:
                 slurm_runner.kill_jobs(user, trace_name, docker_image_list, dbg_lvl)
             return 0

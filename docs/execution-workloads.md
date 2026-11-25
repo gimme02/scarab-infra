@@ -151,3 +151,12 @@ multithreaded performance estimate. Standalone exec clustering keeps the origina
 SimPoint choices; the 15M oversized *trace* substitution does not apply to 100M
 exec regions. The parallel Slurm trace pipeline's existing mode-4 behavior is
 unchanged; standalone DB registration currently supports the manual runner.
+
+After an acknowledged SCI stop, standalone cluster-only status is marked
+`stopped`; active inputs become `interrupted` and completed registrations remain
+intact. Queued inputs remain pending. Interrupted fingerprint generation must
+restart from program start. A new descriptor may contain only unfinished inputs;
+its subsequent simulation should require both the new status manifest and a
+validated `completed` manifest of the reused registrations, covering the original
+input set without overlap. Changing concurrency in a descriptor does not resize
+an already running executor.

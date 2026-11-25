@@ -113,6 +113,21 @@ class ClusterOnlyTests(unittest.TestCase):
         self.assertEqual(sum(v['state']=='registered' for v in state['workloads'].values()),4)
         self.assertIn('7',state['workloads']['spec/exec_100m/w2']['error'])
 
+    def test_stop_reconciles_running_and_preserves_completed(self):
+        desc={'root_dir':str(self.root),'trace_name':'stop'}
+        path=c.flow_dir(desc)/'cluster_only_status.json'
+        registered={'state':'registered','simpoints':7,'config_sha256':'saved'}
+        c.atomic_json(path,{'state':'running','workloads':{'done':registered,'active':{'state':'running'},'queued':{'state':'pending'}}})
+        c.mark_stopped(desc)
+        state=json.loads(path.read_text())
+        self.assertEqual(state['state'],'stopped')
+        self.assertEqual(state['workloads']['done'],registered)
+        self.assertEqual(state['workloads']['active']['state'],'interrupted')
+        self.assertEqual(state['workloads']['queued']['state'],'pending')
+        before=path.read_bytes();c.mark_stopped(desc);self.assertEqual(path.read_bytes(),before)
+        c.atomic_json(path,{'state':'completed','workloads':{'done':registered}})
+        before=path.read_bytes();c.mark_stopped(desc);self.assertEqual(path.read_bytes(),before)
+
     def test_private_command_keeps_executable_and_redirection(self):
         path=Path(__file__).resolve().parents[1]/'common/scripts/stage_local_rundir.py'
         spec=importlib.util.spec_from_file_location('localstage',path)

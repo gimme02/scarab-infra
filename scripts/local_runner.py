@@ -136,13 +136,14 @@ def kill_jobs(user, job_type, job_name, docker_prefix_list, infra_dir, dbg_lvl):
                 continue
     else:
         print("Operation canceled.")
-        return
+        return False
 
     info(f"Clean up docker containers..", dbg_lvl)
     remove_docker_containers(docker_prefix_list, job_name, user, dbg_lvl)
 
     info(f"Removing temporary run scripts..", dbg_lvl)
     os.system(f"rm *_{job_name}_*_{user}_tmp_run.sh")
+    return True
 
 def run_simulation(user, descriptor_data, workloads_data, infra_dir, descriptor_path, dbg_lvl = 1):
     architecture = descriptor_data["architecture"]
