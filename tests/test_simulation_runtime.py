@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 from scripts.image_identity import configure_image_tags, image_tag_for
 from scripts.local_runner import local_process_limit
-from scripts.utilities import prepare_docker_image
+from scripts.utilities import prepare_docker_image, finish_simulation
 
 
 class SimulationRuntimeTests(unittest.TestCase):
@@ -44,3 +44,15 @@ class SimulationRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "not available locally"):
                 prepare_docker_image("allbench_traces", "spec2017:ff98248c2dbc")
             run.assert_not_called()
+
+    @patch.dict(os.environ, {}, clear=False)
+    def test_cleanup_keeps_pinned_runtime(self):
+        configure_image_tags({"image_tags": {"allbench_traces": "spec2017:ff98248c2dbc"}})
+        with patch("scripts.utilities.use_apptainer", return_value=False), \
+             patch("scripts.utilities.os.system") as system:
+            finish_simulation("u", "/tmp", "/tmp/d.json", "/tmp", "e",
+                              ["spec2017:ff98248c2dbc"], dont_collect=True)
+            system.assert_not_called()
+            finish_simulation("u", "/tmp", "/tmp/d.json", "/tmp", "e",
+                              ["spec2017:ff98248c2dbc", "other:abc"], dont_collect=True)
+            system.assert_called_once_with("scripts/docker_cleaner.py --images other:abc")

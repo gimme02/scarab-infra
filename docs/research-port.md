@@ -137,3 +137,5 @@ SCI_IMAGE_TAGS. No pin leaves content-derived images as the default. A missing
 pinned image fails preparation instead of silently building a different image.
 This supports policy-only reruns using the existing verified SDE runtime after
 unrelated fingerprint_src edits changed the default image content hash.
+
+Explicit image pins are also preserved by simulation cleanup for future reruns.

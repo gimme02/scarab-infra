@@ -1631,12 +1631,13 @@ def finish_simulation(user, docker_home, descriptor_path, root_dir, experiment_n
     experiment_dir = f"{root_dir}/simulations/{experiment_name}"
     # clean up docker images only when no container is running on top of the image (the other user may be using it)
     # ignore the exception to ignore the rmi failure due to existing containers
-    images = ' '.join(image_tag_list)
+    pinned_images = set(json.loads(os.environ.get("SCI_IMAGE_TAGS", "{}")).values())
+    images = ' '.join(tag for tag in image_tag_list if tag not in pinned_images)
     clean_cmd = f"scripts/docker_cleaner.py --images {images}"
     if slurm_ids:
         sbatch_cmd = f"sbatch --no-requeue{slurm_options} --nodelist=bohr3 --dependency=afterany:{','.join(slurm_ids)} -o {experiment_dir}/logs/stat_collection_job_%j.out "
         clean_cmd = sbatch_cmd + clean_cmd
-    if not use_apptainer():  # apptainer has no docker images to clean up
+    if images and not use_apptainer():  # preserve explicitly pinned runtime images
         print(clean_cmd)
         os.system(clean_cmd)
 
