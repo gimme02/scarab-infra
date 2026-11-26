@@ -84,3 +84,41 @@ python -m unittest discover -s tools/mcp -p 'test_*.py' -v
 The tests cover history selection, failure recording, real IPC table generation,
 descriptor changes, weighted/formula/breakdown analysis, stale-schema rejection,
 collector integration, MCP forwarding, and preservation of upstream tool options.
+
+
+## 2026-11-26: BBV profiler thread-storage lifetime repair
+
+The SPEC2026 marian cluster-only runs crashed in event_thread_init at
+libfpg.so PC 0x720089f7. Disassembly maps this to std::map tree erasure during
+assignment to raw dr_thread_alloc storage. The storage had never undergone C++
+construction. Construct per_thread_data with placement new and call its
+destructor before dr_thread_free. Fingerprint counting and selection are unchanged.
+
+The check_fpg_thread_storage CMake target runs the actual DynamoRIO callbacks
+on deliberately poisoned (0xa5) thread storage. It is an ALL build target, so
+SCI-managed image builds fail if this initialization regresses. The test option
+is off during normal profiling.
+
+The optional spec2017_fpgfix image rebuilds only fingerprint_src on the exact
+locally available spec2017:ff98248c2dbc toolchain (image ID
+sha256:cb0da7289bdc17bbb9ae27155bf73b6bc9b7a7f71649d0a3cc9d4ec37c7ecf59).
+Use SCI image preparation through a versioned cluster-only descriptor. The
+base image must already be present; no benchmark binaries are embedded.
+The standard spec2017 Dockerfile remains the complete from-source build path.
+The fixed derived image is spec2017_fpgfix:1cb5f2725a88 (image ID
+sha256:8a5b05d746337e52955762a68eea50f703685cd9097712de1e1adb4ad468d1f7).
+
+SPEC2026 omnetpp failures instead report instrumented block/trace overflow.
+Their retry descriptors set dynamorio_args to
+-max_bb_instrs 256 -max_trace_bbs 32; later command-line options override the
+legacy 4095 default. The short OneFifo workload successfully profiled and
+registered SimPoints with this setting. Existing successful profiles are kept.
+
+Validation: both unittest discovery suites pass (54 + 6); the poisoned-storage
+DynamoRIO regression passes in the SCI image build. BR_LD_overlap repair
+smoke v002 completes profiling, clustering and DB registration. Its BBV segment
+is 1M solely because the reduced OneFifo workload has 33M instructions; the
+initial 100M smoke produces a single vector, for which SimPoint 3.2 emits no
+selected region. Full reference retries retain segment=100M, warmup=50M,
+maxK=20 and their original input commands. Detailed per-run repair provenance
+lives in the BR_LD_overlap control project's reports/cluster-repair-20261126.

@@ -7,6 +7,7 @@
 #include <string>
 #include <cstring>
 #include <cstdio>
+#include <new>
 #ifdef WINDOWS
 # define DISPLAY_STRING(msg) dr_messagebox(msg)
 #else
@@ -39,6 +40,11 @@ static droption_t<bool> op_use_fetched_count
 static droption_t<bool> op_use_bb_pc
 (DROPTION_SCOPE_CLIENT, "use_bb_pc", true, "specify if the fps use the bb pc as identifier",
  "Set to true to save the pc information. Default is true.");
+
+// Regression-only mode: prove TLS construction does not depend on zeroed allocator pages.
+static droption_t<bool> op_test_poison_thread_storage
+(DROPTION_SCOPE_CLIENT, "test_poison_thread_storage", false,
+ "Poison raw TLS storage before construction", "Only for lifetime regression testing.");
 
 typedef struct bb_counts {
     uint64 blocks;
@@ -239,8 +245,14 @@ static void
 event_thread_init(void *drcontext)
 {
     /* create an instance of our data structure for this thread */
-    per_thread_data *t_data = (per_thread_data *)dr_thread_alloc(drcontext, sizeof(per_thread_data));
-    *t_data = {};
+    void *storage = dr_thread_alloc(drcontext, sizeof(per_thread_data));
+    DR_ASSERT(storage != nullptr);
+    if (op_test_poison_thread_storage.get_value())
+        memset(storage, 0xa5, sizeof(per_thread_data));
+    // dr_thread_alloc returns raw storage; std::map/vector members must be constructed
+    // before assignment or clear. Assignment to unconstructed maps crashes when the
+    // allocator reuses a nonzero block for a newly created application thread.
+    per_thread_data *t_data = new (storage) per_thread_data{};
     t_data->clear();
     t_data->thread_id = dr_get_thread_id(drcontext);
     dr_printf("[%llu] new thread\n", t_data->thread_id);
@@ -375,6 +387,7 @@ event_thread_exit(void *drcontext)
     }
     dr_printf("total unique instrs: %llu\n", (unsigned long long)unique_instrs_count);
 
+    t_data->~per_thread_data();
     dr_thread_free(drcontext, t_data, sizeof(per_thread_data));
 
     dr_printf("[-] exited\n");
