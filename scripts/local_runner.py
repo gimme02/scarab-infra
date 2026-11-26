@@ -145,6 +145,14 @@ def kill_jobs(user, job_type, job_name, docker_prefix_list, infra_dir, dbg_lvl):
     os.system(f"rm *_{job_name}_*_{user}_tmp_run.sh")
     return True
 
+def local_process_limit(descriptor, available_cores):
+    default = max(1, int((available_cores or 1) * 0.9))
+    value = descriptor.get("max_concurrent_simulations", default)
+    if type(value) is not int or value < 1:
+        raise ValueError("max_concurrent_simulations must be a positive integer")
+    return min(value, default)
+
+
 def run_simulation(user, descriptor_data, workloads_data, infra_dir, descriptor_path, dbg_lvl = 1):
     architecture = descriptor_data["architecture"]
     experiment_name = descriptor_data["experiment"]
@@ -159,7 +167,7 @@ def run_simulation(user, descriptor_data, workloads_data, infra_dir, descriptor_
     docker_prefix_list = get_image_list(simulations, workloads_data)
 
     available_cores = os.cpu_count()
-    max_processes = int(available_cores * 0.9)
+    max_processes = local_process_limit(descriptor_data, available_cores)
     processes = set()
     process_logs = {}
     tmp_files = set()

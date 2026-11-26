@@ -31,7 +31,7 @@ from .utilities import (
     ROOT_ENTRYPOINT,
     use_apptainer,
 )
-from .image_identity import image_tag_for
+from .image_identity import image_tag_for, configure_image_tags
 from . import slurm_runner, local_runner
 
 try:
@@ -437,6 +437,8 @@ def run_simulation_command(descriptor_path, action, dbg_lvl=2, infra_dir=None):
     descriptor_data = read_descriptor_from_json(descriptor_path, dbg_lvl)
     if descriptor_data is None:
         raise RuntimeError(f"Failed to read descriptor {descriptor_path}")
+
+    configure_image_tags(descriptor_data)
 
     workload_db_path = f"{infra_dir}/workloads/workloads_top_simp.json" if descriptor_data.get("top_simpoint") else f"{infra_dir}/workloads/workloads_db.json"
     workloads_data = read_descriptor_from_json(workload_db_path, dbg_lvl)

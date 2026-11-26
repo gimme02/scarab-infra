@@ -406,6 +406,11 @@ def prepare_docker_image(docker_prefix, image_tag, dbg_lvl=1):
     if image_exist(image_tag):
         return
 
+    # Explicit runtime pins must never silently build a different content tag.
+    pinned = json.loads(os.environ.get("SCI_IMAGE_TAGS", "{}")).get(docker_prefix)
+    if pinned == image_tag:
+        raise RuntimeError(f"Pinned runtime image {image_tag} is not available locally")
+
     # Derive a lock path that is unique per image tag
     safe_tag = image_tag.replace("/", "_").replace(":", "_")
     lock_path = f"/tmp/docker_build_{safe_tag}.lock"

@@ -122,3 +122,18 @@ initial 100M smoke produces a single vector, for which SimPoint 3.2 emits no
 selected region. Full reference retries retain segment=100M, warmup=50M,
 maxK=20 and their original input commands. Detailed per-run repair provenance
 lives in the BR_LD_overlap control project's reports/cluster-repair-20261126.
+
+## 2026-11-26: per-simulation runtime pins and concurrency
+
+Simulation descriptors may set max_concurrent_simulations to a positive integer.
+The local runner caps this at the existing 90%-of-host-core default; omitted
+descriptors preserve their prior behavior. This permits a 10-job memtrace sweep
+alongside 8 already-running BBV profiles within the user's total cap of 18.
+
+image_tags maps a workload image group to an explicitly tagged local runtime,
+e.g. {"allbench_traces": "spec2017:ff98248c2dbc"}. Simulation launch configures
+the mapping before image preparation; SCI child processes inherit it through
+SCI_IMAGE_TAGS. No pin leaves content-derived images as the default. A missing
+pinned image fails preparation instead of silently building a different image.
+This supports policy-only reruns using the existing verified SDE runtime after
+unrelated fingerprint_src edits changed the default image content hash.

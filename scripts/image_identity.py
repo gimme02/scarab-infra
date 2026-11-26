@@ -24,6 +24,9 @@ bare checkout, without installing the docker SDK or the rest of the infra deps.
 from __future__ import annotations
 
 import hashlib
+import json
+import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -135,7 +138,26 @@ def image_content_hash(workload_group: str, infra_dir=None) -> str:
 
 def image_tag_for(workload_group: str, infra_dir=None) -> str:
     """Full local image reference, e.g. 'spec2017:3f9a12c0be44'."""
-    return f"{workload_group}:{image_content_hash(workload_group, infra_dir)}"
+    overrides = json.loads(os.environ.get("SCI_IMAGE_TAGS", "{}"))
+    return overrides.get(workload_group) or f"{workload_group}:{image_content_hash(workload_group, infra_dir)}"
+
+
+def configure_image_tags(descriptor):
+    """Pin existing runtime images for a simulation and its child processes."""
+    tags = descriptor.get("image_tags", {})
+    if not isinstance(tags, dict):
+        raise ValueError("image_tags must be a group-to-image mapping")
+    for group, ref in tags.items():
+        if not isinstance(group, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_.-]*", group):
+            raise ValueError("Invalid image_tags group")
+        if (not isinstance(ref, str) or
+                not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_./:@-]*", ref) or
+                ":" not in ref or ref.endswith(":latest")):
+            raise ValueError("image_tags requires an explicit non-latest tag or digest")
+    if tags:
+        os.environ["SCI_IMAGE_TAGS"] = json.dumps(tags, sort_keys=True)
+    else:
+        os.environ.pop("SCI_IMAGE_TAGS", None)
 
 
 if __name__ == "__main__":
